@@ -8,9 +8,7 @@ public class ArrayStack implements Stack{
         array = new Object[10];
     }
 
-    public ArrayStack(int initialCapacity) {
-        array = new Object[initialCapacity];
-    }
+    public ArrayStack(int initialCapacity) {array = new Object[initialCapacity];}
 
     @Override
     public void push(Object value) {

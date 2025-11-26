@@ -1,14 +1,111 @@
 package com.denysov.datastructures.queue;
 
-//    void enqueue(Object value);
-//    Object dequeue();
-//    Object peak();
-//    int size();
+//    void enqueue(Object value); кладем в очередь
+//    Object dequeue(); достаем из очереди (возвращает объект)
+//    Object peak(); смотрит, какое значение будет следующим (объект не достается)
+//    int size(); возвращает размер
 //    boolean isEmpty();
-//    boolean contains(Object value);
+//    boolean contains(Object value); проверяет есть ли такое значение
 //    void clear();
-//    // [A, B, C] if size = 3
-//    String toString();
+//    String toString(); в формате: [A, B, C]
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class ArrayQueueTest {
+
+    @Test
+    public void testEnqueueAndDequeueWorkCorrectlyAndChangeSizeClearAndIsEmpty() {
+        ArrayQueue arrayQueue = new ArrayQueue();
+        arrayQueue.enqueue("A");
+        arrayQueue.enqueue("B");
+        arrayQueue.enqueue("C");
+
+        assertEquals(3, arrayQueue.size());
+        assertEquals("A", arrayQueue.dequeue());
+        assertEquals("B", arrayQueue.dequeue());
+        assertEquals(1, arrayQueue.size());
+        arrayQueue.clear();
+        assertEquals(0, arrayQueue.size());
+        assertTrue(arrayQueue.isEmpty());
+    }
+
+    @Test
+    public void testEnqueueAndPeek() {
+        ArrayQueue arrayQueue = new ArrayQueue();
+        arrayQueue.enqueue("A");
+        arrayQueue.enqueue("B");
+        arrayQueue.enqueue("C");
+
+        assertEquals(3, arrayQueue.size());
+        assertEquals("A", arrayQueue.peak());
+        assertEquals(3, arrayQueue.size());
+        assertEquals("A", arrayQueue.dequeue());
+        assertEquals("B", arrayQueue.peak());
+        assertEquals(2, arrayQueue.size());
+    }
+
+    @Test
+    public void testContainsReturnTrue() {
+        ArrayQueue arrayQueue = new ArrayQueue();
+        arrayQueue.enqueue("A");
+        arrayQueue.enqueue("B");
+
+        assertTrue(arrayQueue.contains("A"));
+    }
+
+    @Test
+    public void testContainsReturnFalse() {
+        ArrayQueue arrayQueue = new ArrayQueue();
+        arrayQueue.enqueue("A");
+        arrayQueue.enqueue("B");
+
+        assertFalse(arrayQueue.contains("C"));
+    }
+
+    @Test
+    public void testContainsReturnFalseWhenChackNull() {
+        ArrayQueue arrayQueue = new ArrayQueue();
+        arrayQueue.enqueue("A");
+
+        assertFalse(arrayQueue.contains(null));
+    }
+
+    @Test
+    public void testToStringWorkCorrectly() {
+        ArrayQueue arrayQueue = new ArrayQueue();
+        arrayQueue.enqueue("A");
+        arrayQueue.enqueue("B");
+        arrayQueue.enqueue("C");
+
+        assertEquals("[A, B, C]", arrayQueue.toString());
+    }
+
+    @Test
+    public void testEnqueueOverInitialCapacity() {
+        ArrayQueue arrayQueue = new ArrayQueue(3);
+        arrayQueue.enqueue("A");
+        arrayQueue.enqueue("B");
+        arrayQueue.enqueue("C");
+        arrayQueue.enqueue("E");
+    }
+
+    @Test
+    public void testThrowIllegalStateExceptionWhenDequeueOnEmptyQueue() {
+        ArrayQueue arrayQueue = new ArrayQueue();
+        Assertions.assertThrows(IllegalStateException.class, () -> {
+            arrayQueue.dequeue();
+        });
+    }
+
+    @Test
+    public void testThrowIllegalStateExceptionWhenPeakOnEmptyQueue() {
+        ArrayQueue arrayqueue = new ArrayQueue();
+        Assertions.assertThrows(IllegalStateException.class, () -> {
+            arrayqueue.peak();
+        });
+    }
+
 }
