@@ -54,7 +54,7 @@ public class ArrayQueue implements Queue {
 
     @Override
     public boolean contains(Object value) {
-        if(value == null) return false;
+        if (value == null) return false;
         for (int i = 0; i < size; i++) {
             Object valueInQueue = array[i];
             if (value.equals(valueInQueue)) return true;
@@ -64,8 +64,10 @@ public class ArrayQueue implements Queue {
 
     @Override
     public void clear() {
-        size = 0;
-    }
+        for (int i = 0; i < size; i++) {
+            array[i] = null;
+        }
+        size = 0; }
 
     @Override
     public String toString() {

@@ -10,12 +10,14 @@ package com.denysov.datastructures.queue;
 //    String toString(); в формате: [A, B, C]
 
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class ArrayQueueTest {
 
+    @DisplayName("test enqueue and dequeue work correctly and change size clear and verify is empty")
     @Test
     public void testEnqueueAndDequeueWorkCorrectlyAndChangeSizeClearAndIsEmpty() {
         ArrayQueue arrayQueue = new ArrayQueue();
@@ -108,4 +110,24 @@ public class ArrayQueueTest {
         });
     }
 
+    @Test
+    public void test() {
+        ArrayQueue arrayQueue = new ArrayQueue();
+        for (int i = 0; i < 10; i++) {
+            arrayQueue.enqueue(i);
+
+        }
+        for (int i = 0; i < 10; i++) {
+            System.out.println(arrayQueue.dequeue());
+        }
+
+        for (int i = 0; i < 10; i++) {
+            arrayQueue.enqueue(i);
+
+        }
+        for (int i = 0; i < 10; i++) {
+            System.out.println(arrayQueue.dequeue());
+        }
+
+    }
 }
