@@ -4,9 +4,9 @@ public class ArrayQueue implements Queue {
     private int size;
     private Object[] array;
 
-    public ArrayQueue() {array = new Object[10];}
+    public ArrayQueue() { array = new Object[10]; }
 
-    public ArrayQueue(int initialCapacity) {array = new Object[initialCapacity];}
+    public ArrayQueue(int initialCapacity) { array = new Object[initialCapacity]; }
 
     @Override
     public void enqueue(Object value) {

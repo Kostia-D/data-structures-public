@@ -1,6 +1,5 @@
-package com.denysov.datastructures.ctack;
+package com.denysov.datastructures.stack;
 
-import com.denysov.datastructures.stack.ArrayStack;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 

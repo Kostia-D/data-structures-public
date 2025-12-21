@@ -4,59 +4,113 @@ public class ArrayList implements List {
     private Object[] array;
     private int size;
 
+    public ArrayList () {array = new Object[10]; }
+
+    public ArrayList (int initialCapacity) { array = new Object[initialCapacity]; }
+
     @Override
     public void add(Object value) {
+        ensureCapacity();
         array[size] = value;
         size++;
     }
 
+    private void ensureCapacity() {
+        if(size == array.length) {
+            int newArrayLength = (int) (array.length * 1.5);
+            Object[] newArray = new Object[newArrayLength];
+            for (int i = 0; i < array.length; i++) {
+                newArray[i] = array[i];
+            }
+            array = newArray;
+        }
+    }
+
     @Override
     public void add(Object value, int index) {
-
+        if(index < 0 || index > size) throw new IndexOutOfBoundsException("The index exceeds the array size");
+        ensureCapacity();
+        for (int i = size; i > index; i--) {
+            array[i] = array[i - 1];
+        }
+        array[index] = value;
+        size++;
     }
 
     @Override
     public Object remove(int index) {
-        return null;
+        if (index < 0 || index >= size) throw new IndexOutOfBoundsException("The index exceeds the array size");
+        Object removeValue = array[index];
+        for (int i = index; i < size - 1; i++) {
+            array[i] = array[i + 1];
+        }
+        array[size - 1] = null;
+        size--;
+        return removeValue;
     }
 
     @Override
     public Object get(int index) {
-        return null;
+        if (index < 0 || index >= size) throw new IndexOutOfBoundsException("The index exceeds the array size");
+        return array[index];
     }
 
     @Override
     public Object set(Object value, int index) {
-        return null;
+        if(index < 0 || index >= size) throw new IndexOutOfBoundsException("The index exceeds the array size");
+        Object oldValue = array[index];
+        array[index] = value;
+        return oldValue;
     }
 
     @Override
     public void clear() {
-
+        for (int i = 0; i < size; i++) {
+            array[i] = null;
+        }
+        size = 0;
     }
 
     @Override
-    public int size() {
-        return 0;
-    }
+    public int size() { return size; }
 
     @Override
-    public boolean isEmpty() {
-        return false;
-    }
+    public boolean isEmpty() { return size == 0; }
 
     @Override
     public boolean contains(Object value) {
-        return false;
+        return indexOf(value) != -1;
     }
 
     @Override
     public int indexOf(Object value) {
-        return 0;
+        if (value == null) return -1;
+        for (int i = 0; i < size; i++) {
+            Object valueInArray = array[i];
+            if (value.equals(valueInArray)) return i;
+        }
+        return -1;
     }
 
     @Override
     public int lastIndexOf(Object value) {
-        return 0;
+        if (value == null) return -1;
+        for (int i = size - 1; i >= 0 ; i--) {
+            Object valueInArray = array[i];
+            if (value.equals(valueInArray)) return i;
+        }
+        return -1;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder string = new StringBuilder();
+        string.append("[");
+        for (int i = 0; i < size; i++) {
+            string.append(array[i]);
+            if (i < size - 1) string.append(", ");
+        }
+        string.append("]");
+        return string.toString();
     }
 }
