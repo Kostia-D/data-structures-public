@@ -82,11 +82,16 @@ public class ArrayListTest {
     }
 
     @Test
-    public void testAddThrowExceptionWhenIndexOutOfBounds() {
-        ArrayList arrayList = new ArrayList(5);
+    public void testAddThrowExceptionWhenIndexLessThanZero() {
+        ArrayList arrayList = new ArrayList();
         Assertions.assertThrows(IndexOutOfBoundsException.class, () -> {
-            arrayList.add("A", -1);
+            arrayList.add("A", -1); // потрібно погугліти як коректно перевірити саме цю помилку (ексепшен викидуєтсья на й на іншу помилку)
         });
+    }
+
+    @Test
+            public void testAddThrowExceptionWhenIndexLargerThanSize() {
+        ArrayList arrayList = new ArrayList(5);
         Assertions.assertThrows(IndexOutOfBoundsException.class, () -> {
            ;arrayList.add("B", 3);
         });

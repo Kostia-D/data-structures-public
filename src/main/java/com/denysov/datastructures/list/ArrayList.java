@@ -1,5 +1,7 @@
 package com.denysov.datastructures.list;
 
+import java.util.StringJoiner;
+
 public class ArrayList implements List {
     private Object[] array;
     private int size;
@@ -10,26 +12,16 @@ public class ArrayList implements List {
 
     @Override
     public void add(Object value) {
-        ensureCapacity();
-        array[size] = value;
-        size++;
-    }
-
-    private void ensureCapacity() {
-        if(size == array.length) {
-            int newArrayLength = (int) (array.length * 1.5);
-            Object[] newArray = new Object[newArrayLength];
-            for (int i = 0; i < array.length; i++) {
-                newArray[i] = array[i];
-            }
-            array = newArray;
-        }
+//        ensureCapacity();
+//        array[size] = value;
+//        size++;
+        add(value, size); // вставлення в кінець - це один із варіантів вставлення за індексом
     }
 
     @Override
     public void add(Object value, int index) {
-        if(index < 0 || index > size) throw new IndexOutOfBoundsException("The index exceeds the array size");
-        ensureCapacity();
+        if(index < 0 || index > size) throw new IndexOutOfBoundsException("The index exceeds the array size"); // може розбити ексепшен на 2 (<0 і >size) і вказати сам size (далі теж)?
+        grow(); // може тут зробити перевірку if(size == array.length), а ні в методі гроу?
         for (int i = size; i > index; i--) {
             array[i] = array[i - 1];
         }
@@ -41,9 +33,10 @@ public class ArrayList implements List {
     public Object remove(int index) {
         if (index < 0 || index >= size) throw new IndexOutOfBoundsException("The index exceeds the array size");
         Object removeValue = array[index];
-        for (int i = index; i < size - 1; i++) {
-            array[i] = array[i + 1];
-        }
+//        for (int i = index; i < size - 1; i++) {
+//            array[i] = array[i + 1];
+//        }
+        System.arraycopy(array, index + 1, array, index, size - index - 1);
         array[size - 1] = null;
         size--;
         return removeValue;
@@ -102,15 +95,32 @@ public class ArrayList implements List {
         return -1;
     }
 
+    private void grow() {
+        if(size == array.length) {
+            int newArrayLength = (int) (array.length * 1.5);
+            Object[] newArray = new Object[newArrayLength];
+            for (int i = 0; i < array.length; i++) {
+                newArray[i] = array[i];
+            }
+            array = newArray;
+        }
+    }
+
     @Override
     public String toString() {
-        StringBuilder string = new StringBuilder();
-        string.append("[");
+        StringJoiner stringJoiner = new StringJoiner(", ", "[", "]");
         for (int i = 0; i < size; i++) {
-            string.append(array[i]);
-            if (i < size - 1) string.append(", ");
+            stringJoiner.add(array[i].toString());
         }
-        string.append("]");
-        return string.toString();
+        return stringJoiner.toString();
     }
+//        StringBuilder string = new StringBuilder();
+//        string.append("[");
+//        for (int i = 0; i < size; i++) {
+//            string.append(array[i]);
+//            if (i < size - 1) string.append(", ");
+//        }
+//        string.append("]");
+//        return string.toString();
+//    }
 }
