@@ -20,8 +20,8 @@ public class ArrayList implements List {
 
     @Override
     public void add(Object value, int index) {
-        if(index < 0 || index > size) throw new IndexOutOfBoundsException("The index exceeds the array size"); // може розбити ексепшен на 2 (<0 і >size) і вказати сам size (далі теж)?
-        grow(); // може тут зробити перевірку if(size == array.length), а ні в методі гроу?
+        if(index < 0 || index > size) throw new IndexOutOfBoundsException("The index (" + index + ") exceeds the array size (" + size + ")");
+        grow();
         for (int i = size; i > index; i--) {
             array[i] = array[i - 1];
         }
@@ -31,7 +31,7 @@ public class ArrayList implements List {
 
     @Override
     public Object remove(int index) {
-        if (index < 0 || index >= size) throw new IndexOutOfBoundsException("The index exceeds the array size");
+        if (index < 0 || index >= size) throw new IndexOutOfBoundsException("The index (" + index + ") exceeds the array size (" + size + ")");
         Object removeValue = array[index];
 //        for (int i = index; i < size - 1; i++) {
 //            array[i] = array[i + 1];
@@ -44,13 +44,13 @@ public class ArrayList implements List {
 
     @Override
     public Object get(int index) {
-        if (index < 0 || index >= size) throw new IndexOutOfBoundsException("The index exceeds the array size");
+        if (index < 0 || index >= size) throw new IndexOutOfBoundsException("The index (" + index + ") exceeds the array size (" + size + ")");
         return array[index];
     }
 
     @Override
     public Object set(Object value, int index) {
-        if(index < 0 || index >= size) throw new IndexOutOfBoundsException("The index exceeds the array size");
+        if(index < 0 || index >= size) throw new IndexOutOfBoundsException("The index (" + index + ") exceeds the array size (" + size + ")");
         Object oldValue = array[index];
         array[index] = value;
         return oldValue;
@@ -110,7 +110,7 @@ public class ArrayList implements List {
     public String toString() {
         StringJoiner stringJoiner = new StringJoiner(", ", "[", "]");
         for (int i = 0; i < size; i++) {
-            stringJoiner.add(array[i].toString());
+            stringJoiner.add(String.valueOf(array[i]));
         }
         return stringJoiner.toString();
     }
