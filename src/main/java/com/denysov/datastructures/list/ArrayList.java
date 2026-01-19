@@ -6,6 +6,11 @@ public class ArrayList implements List {
     private Object[] array;
     private int size;
 
+    public final int size2 = 10; // використовувалось для теста рефлексії в Test.java
+    public int getSize2() { // використовувалось для теста рефлексії в Test.java
+        return size2;
+    }
+
     public ArrayList () {array = new Object[10]; }
 
     public ArrayList (int initialCapacity) { array = new Object[initialCapacity]; }
