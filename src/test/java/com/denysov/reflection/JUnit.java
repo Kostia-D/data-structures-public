@@ -1,4 +1,4 @@
-package com.denysov.datastructures;
+package com.denysov.reflection;
 
 import com.denysov.datastructures.list.ArrayListTest;
 import org.junit.jupiter.api.Test;
@@ -18,11 +18,18 @@ public class JUnit {
         Object testInstance = constructor.newInstance();
 
         ArrayList testMethods = getTests(clazz);
+
         for (int i = 0; i < testMethods.size(); i++) {
             Method testMethod = (Method) testMethods.get(i);
             System.out.println("Running test: " + testMethod.getName());
-            testMethod.invoke(testInstance);
-            System.out.println("Test: " + testMethod.getName() + " success");
+            try {
+                testMethod.invoke(testInstance);
+                System.out.println("Test: " + testMethod.getName() + " success!");
+            } catch(Throwable error) {
+                System.err.println("Test: " + testMethod.getName() + " failed!"); // System.err.println() выводит красным цветом
+//                error.printStackTrace(); // выводит информацию про ошибки
+            }
+
         }
     }
 

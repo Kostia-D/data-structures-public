@@ -50,6 +50,18 @@ import static org.junit.jupiter.api.Assertions.*;
 public class ArrayListTest {
 
     @Test
+    public void testAddToListTwoValues() {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add("A");
+        arrayList.add("B");
+
+        assertEquals(2, arrayList.size());
+        assertEquals("A", arrayList.get(0));
+        assertEquals("B", arrayList.get(1));
+
+    }
+
+    @Test
     public void testAddAndGetWorkCorrectlyAndChangeSize() {
         ArrayList arrayList = new ArrayList(2);
         arrayList.add("A");
@@ -85,7 +97,7 @@ public class ArrayListTest {
     public void testAddThrowExceptionWhenIndexLessThanZero() {
         ArrayList arrayList = new ArrayList();
         Assertions.assertThrows(IndexOutOfBoundsException.class, () -> {
-            arrayList.add("A", -1); // потрібно погугліти як коректно перевірити саме цю помилку (ексепшен викидуєтсья на й на іншу помилку)
+            arrayList.add("A", -1); // потрібно погугліти як коректно перевірити саме цю помилку (ексепшен викидуєтсья й на іншу помилку)
         });
     }
 

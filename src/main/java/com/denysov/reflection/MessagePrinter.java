@@ -1,4 +1,6 @@
-package com.denysov.datastructures;
+package com.denysov.reflection;
+
+import com.denysov.datastructures.InjectRandom;
 
 import java.lang.reflect.Field;
 import java.util.Random;
