@@ -42,10 +42,10 @@ public class ArrayQueueTest {
         arrayQueue.enqueue("C");
 
         assertEquals(3, arrayQueue.size());
-        assertEquals("A", arrayQueue.peak());
+        assertEquals("A", arrayQueue.peek());
         assertEquals(3, arrayQueue.size());
         assertEquals("A", arrayQueue.dequeue());
-        assertEquals("B", arrayQueue.peak());
+        assertEquals("B", arrayQueue.peek());
         assertEquals(2, arrayQueue.size());
     }
 
@@ -103,10 +103,10 @@ public class ArrayQueueTest {
     }
 
     @Test
-    public void testThrowIllegalStateExceptionWhenPeakOnEmptyQueue() {
+    public void testThrowIllegalStateExceptionWhenPeekOnEmptyQueue() {
         ArrayQueue arrayqueue = new ArrayQueue();
         Assertions.assertThrows(IllegalStateException.class, () -> {
-            arrayqueue.peak();
+            arrayqueue.peek();
         });
     }
 

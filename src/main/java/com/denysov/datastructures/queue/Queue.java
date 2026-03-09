@@ -9,7 +9,7 @@ public interface Queue {
 
     Object dequeue();
 
-    Object peak();
+    Object peek();
 
     int size();
 

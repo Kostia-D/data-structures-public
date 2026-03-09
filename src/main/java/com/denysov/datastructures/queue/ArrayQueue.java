@@ -39,7 +39,7 @@ public class ArrayQueue implements Queue {
     }
 
     @Override
-    public Object peak() {
+    public Object peek() {
         if(isEmpty()) {
             throw new IllegalStateException("Queue is empty!");
         }
