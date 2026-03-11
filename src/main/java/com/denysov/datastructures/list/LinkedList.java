@@ -9,7 +9,7 @@ public class LinkedList implements List {
 
     @Override
     public void add(Object value) {
-
+        add(value, size);
     }
 
     @Override
@@ -29,24 +29,85 @@ public class LinkedList implements List {
             newNode.prev = tail;
             tail = newNode;
         } else {
-            // для вставки внутрь
             Node current = head;
-            for (int i = 0; i < index; i++) {
-                current = current.next;
+            if (index < size / 2) {
+                for (int i = 0; i < index; i++) {
+                    current = current.next;
+                }
+            } else {
+                current = tail;
+                for (int i = size - 1; i > index; i--) {
+                    current = current.prev;
+                }
             }
-
+            current.prev.next = newNode;
+            newNode.prev = current.prev;
+            current.prev = newNode;
+            newNode.next = current;
         }
         size++;
     }
 
     @Override
     public Object remove(int index) {
-        return null;
+        if (index < 0 || index > size - 1) {
+            throw new IndexOutOfBoundsException("The index (" + index + ") exceeds the List size (" + size + ")");
+        }
+        Node removed;
+        if (size == 1) {
+            removed = head;
+            clear();
+            return removed.value;
+        }
+        if (index == 0) {
+            removed = head;
+            head.next.prev = null;
+            head = head.next;
+            size--;
+            return removed.value;
+        }
+        if (index == size - 1) {
+            removed = tail;
+            tail.prev.next = null;
+            tail = tail.prev;
+            size--;
+            return removed.value;
+        }
+        Node current = head;
+        if (index < size / 2) {
+            for (int i = 0; i < index; i++) {
+                current = current.next;
+            }
+        } else {
+            current = tail;
+            for (int i = size - 1; i > index; i--) {
+                current = current.prev;
+            }
+        }
+        removed = current;
+        current.prev.next = current.next;
+        current.next.prev = current.prev;
+        size--;
+        return removed.value;
     }
 
     @Override
     public Object get(int index) {
-        return null;
+        if (index < 0 || index > size - 1) {
+            throw new IndexOutOfBoundsException("The index (" + index + ") exceeds the List size (" + size + ")");
+        }
+        Node current = head;
+        if (index < size / 2) {
+            for (int i = 0; i < index; i++) {
+                current = current.next;
+            }
+        } else {
+            current = tail;
+            for (int i = size - 1; i > index; i--) {
+                current = current.prev;
+            }
+        }
+        return current.value;
     }
 
     @Override
@@ -56,17 +117,19 @@ public class LinkedList implements List {
 
     @Override
     public void clear() {
-
+        head = null;
+        tail = null;
+        size = 0;
     }
 
     @Override
     public int size() {
-        return 0;
+        return size;
     }
 
     @Override
     public boolean isEmpty() {
-        return false;
+        return size == 0;
     }
 
     @Override

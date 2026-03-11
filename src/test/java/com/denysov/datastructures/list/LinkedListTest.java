@@ -43,5 +43,57 @@ package com.denysov.datastructures.list;
 // [A, B, C]
 //String toString();
 
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
 public class LinkedListTest {
+
+    @Test
+    public void testAddAndGetValueReturnSize() {
+        LinkedList newLinkedList = new LinkedList();
+        newLinkedList.add("C");
+        newLinkedList.add("E", 1);
+        newLinkedList.add("A", 0);
+        newLinkedList.add("D", 2);
+        newLinkedList.add("B", 1);
+
+        assertEquals(5, newLinkedList.size());
+        assertEquals("A", newLinkedList.get(0));
+        assertEquals("B", newLinkedList.get(1));
+        assertEquals("E", newLinkedList.get(4));
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> newLinkedList.add("F", -1));
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> newLinkedList.get(5));
+    }
+
+    @Test
+    public void testRemoveAndClear() {
+        LinkedList newLinkedList = new LinkedList();
+        newLinkedList.add("A");
+        newLinkedList.add("B");
+        assertEquals("B", newLinkedList.get(1));
+        assertEquals(2, newLinkedList.size());
+
+        assertEquals("B", newLinkedList.remove(1));
+
+        assertEquals(1, newLinkedList.size());
+        assertEquals("A", newLinkedList.get(0));
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> newLinkedList.get(1));
+        assertFalse(newLinkedList.isEmpty());
+
+        assertEquals("A", newLinkedList.remove(0));
+
+        assertEquals(0, newLinkedList.size());
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> newLinkedList.get(0));
+        assertTrue(newLinkedList.isEmpty());
+
+        newLinkedList.add("C");
+        assertEquals(1, newLinkedList.size());
+        newLinkedList.clear();
+
+        assertEquals(0, newLinkedList.size());
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> newLinkedList.get(0));
+        assertTrue(newLinkedList.isEmpty());
+    }
 }
