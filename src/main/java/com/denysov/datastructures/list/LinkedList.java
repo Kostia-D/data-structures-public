@@ -1,5 +1,8 @@
 package com.denysov.datastructures.list;
 
+import java.util.Objects;
+import java.util.StringJoiner;
+
 public class LinkedList implements List {
 
     Node head;
@@ -112,7 +115,23 @@ public class LinkedList implements List {
 
     @Override
     public Object set(Object value, int index) {
-        return null;
+        if (index < 0 || index > size - 1) {
+            throw new IndexOutOfBoundsException("The index (" + index + ") exceeds the List size (" + size + ")");
+        }
+        Node current = head;
+        if (index < size / 2) {
+            for (int i = 0; i < index; i++) {
+                current = current.next;
+            }
+        } else {
+            current = tail;
+            for (int i = size - 1; i > index; i--) {
+                current = current.prev;
+            }
+        }
+        Object oldValue = current.value;
+        current.value = value;
+        return oldValue;
     }
 
     @Override
@@ -134,22 +153,42 @@ public class LinkedList implements List {
 
     @Override
     public boolean contains(Object value) {
-        return false;
+        return indexOf(value) != -1;
     }
 
     @Override
     public int indexOf(Object value) {
-        return 0;
+        Node current = head;
+        for (int i = 0; i < size; i++) {
+            if (Objects.equals(value, current.value)) {
+                return i;
+            }
+            current = current.next;
+        }
+        return -1;
     }
 
     @Override
     public int lastIndexOf(Object value) {
-        return 0;
+        Node current = tail;
+        for (int i = size - 1; i >= 0; i--) {
+            if (Objects.equals(value, current.value)) {
+                return i;
+            }
+            current = current.prev;
+        }
+        return -1;
     }
 
     @Override
     public String toString() {
-        return null;
+        StringJoiner stringJoiner = new StringJoiner(", ", "[", "]");
+        Node current = head;
+        for (int i = 0; i < size; i++) {
+            stringJoiner.add(String.valueOf(current.value));
+            current = current.next;
+        }
+        return stringJoiner.toString();
     }
 
 }

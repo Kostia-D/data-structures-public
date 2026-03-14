@@ -96,4 +96,46 @@ public class LinkedListTest {
         Assertions.assertThrows(IndexOutOfBoundsException.class, () -> newLinkedList.get(0));
         assertTrue(newLinkedList.isEmpty());
     }
+
+    @Test
+    public void testSetAndContainsValue() {
+        LinkedList newLinkedList = new LinkedList();
+        newLinkedList.add("A");
+        newLinkedList.add("C");
+
+        assertEquals("C", newLinkedList.set("B", 1));
+
+        assertEquals("B", newLinkedList.get(1));
+        assertTrue(newLinkedList.contains("B"));
+        assertFalse(newLinkedList.contains("C"));
+        assertFalse(newLinkedList.contains(null));
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> newLinkedList.set("D", -1));
+        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> newLinkedList.set("D", 2));
+    }
+
+    @Test
+    public void testIndexOfAndLastIndexOf() {
+        LinkedList newLinkedList = new LinkedList();
+        newLinkedList.add("A");
+        newLinkedList.add("B");
+        newLinkedList.add("A");
+        newLinkedList.add("C");
+
+        assertEquals(0, newLinkedList.indexOf("A"));
+        assertEquals(2, newLinkedList.lastIndexOf("A"));
+        assertEquals(-1, newLinkedList.indexOf(null));
+    }
+
+    @Test
+    public void testToString() {
+        LinkedList newLinkedList = new LinkedList();
+
+        assertEquals("[]", newLinkedList.toString());
+
+        newLinkedList.add("A");
+        newLinkedList.add("B");
+        newLinkedList.add("C");
+
+        assertEquals("[A, B, C]", newLinkedList.toString());
+    }
 }
