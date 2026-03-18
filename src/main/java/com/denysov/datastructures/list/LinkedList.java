@@ -5,9 +5,9 @@ import java.util.StringJoiner;
 
 public class LinkedList implements List {
 
-    Node head;
-    Node tail;
-    int size;
+    private Node head;
+    private Node tail;
+    private int size;
 
 
     @Override
@@ -18,7 +18,7 @@ public class LinkedList implements List {
     @Override
     public void add(Object value, int index) {
         if (index < 0 || index > size) {
-            throw new IndexOutOfBoundsException("The index (" + index + ") exceeds the List size (" + size + ")");
+            throw new IndexOutOfBoundsException("The index (" + index + ") is out of bounds of the size (" + size + ")");
         }
         Node newNode = new Node(value);
         if (size == 0) {
@@ -54,7 +54,7 @@ public class LinkedList implements List {
     @Override
     public Object remove(int index) {
         if (index < 0 || index > size - 1) {
-            throw new IndexOutOfBoundsException("The index (" + index + ") exceeds the List size (" + size + ")");
+            throw new IndexOutOfBoundsException("The index (" + index + ") is out of bounds of the size (" + size + ")");
         }
         Node removed;
         if (size == 1) {
@@ -97,8 +97,24 @@ public class LinkedList implements List {
     @Override
     public Object get(int index) {
         if (index < 0 || index > size - 1) {
-            throw new IndexOutOfBoundsException("The index (" + index + ") exceeds the List size (" + size + ")");
+            throw new IndexOutOfBoundsException("The index (" + index + ") is out of bounds of the size (" + size + ")");
         }
+
+//        интересное решение через рекурсию
+
+//        return index > size / 2 ? getFromTail(size - 1 - index, tail) : getFromHead(index, head);
+//    }
+//    private Object getFromTail(int index, Node node) {
+//        if (node == null) return null;
+//        if (index == 0) return node.value;
+//        return getFromTail(index - 1, node.prev);
+//    }
+//    private Object getFromHead(int index, Node node) {
+//        if (node == null) return null;
+//        if (index == 0) return node.value;
+//        return getFromHead(index - 1, node.next);
+//    }
+
         Node current = head;
         if (index < size / 2) {
             for (int i = 0; i < index; i++) {
@@ -116,7 +132,7 @@ public class LinkedList implements List {
     @Override
     public Object set(Object value, int index) {
         if (index < 0 || index > size - 1) {
-            throw new IndexOutOfBoundsException("The index (" + index + ") exceeds the List size (" + size + ")");
+            throw new IndexOutOfBoundsException("The index (" + index + ") is out of bounds of the size (" + size + ")");
         }
         Node current = head;
         if (index < size / 2) {
@@ -136,8 +152,7 @@ public class LinkedList implements List {
 
     @Override
     public void clear() {
-        head = null;
-        tail = null;
+        head = tail = null;
         size = 0;
     }
 

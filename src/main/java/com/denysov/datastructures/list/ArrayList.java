@@ -1,19 +1,27 @@
 package com.denysov.datastructures.list;
 
+import java.util.Objects;
 import java.util.StringJoiner;
 
 public class ArrayList implements List {
+    private static final int DEFAULT_INITIAL_CAPACITY = 10;
+
     private Object[] array;
     private int size;
 
     public final int size2 = 10; // використовувалось для теста рефлексії в Test.java
+
     public int getSize2() { // використовувалось для теста рефлексії в Test.java
         return size2;
     }
 
-    public ArrayList () {array = new Object[10]; }
+    public ArrayList() {
+        this(DEFAULT_INITIAL_CAPACITY);
+    }
 
-    public ArrayList (int initialCapacity) { array = new Object[initialCapacity]; }
+    public ArrayList(int initialCapacity) {
+        this.array = new Object[initialCapacity];
+    }
 
     @Override
     public void add(Object value) {
@@ -25,7 +33,8 @@ public class ArrayList implements List {
 
     @Override
     public void add(Object value, int index) {
-        if(index < 0 || index > size) throw new IndexOutOfBoundsException("The index (" + index + ") exceeds the array size (" + size + ")");
+        if (index < 0 || index > size)
+            throw new IndexOutOfBoundsException("The index (" + index + ") is out of bounds of the size (" + size + ")");
         grow();
         for (int i = size; i > index; i--) {
             array[i] = array[i - 1];
@@ -36,7 +45,8 @@ public class ArrayList implements List {
 
     @Override
     public Object remove(int index) {
-        if (index < 0 || index >= size) throw new IndexOutOfBoundsException("The index (" + index + ") exceeds the array size (" + size + ")");
+        if (index < 0 || index >= size)
+            throw new IndexOutOfBoundsException("The index (" + index + ") is out of bounds of the size (" + size + ")");
         Object removeValue = array[index];
 //        for (int i = index; i < size - 1; i++) {
 //            array[i] = array[i + 1];
@@ -49,13 +59,15 @@ public class ArrayList implements List {
 
     @Override
     public Object get(int index) {
-        if (index < 0 || index >= size) throw new IndexOutOfBoundsException("The index (" + index + ") exceeds the array size (" + size + ")");
+        if (index < 0 || index >= size)
+            throw new IndexOutOfBoundsException("The index (" + index + ") is out of bounds of the size (" + size + ")");
         return array[index];
     }
 
     @Override
     public Object set(Object value, int index) {
-        if(index < 0 || index >= size) throw new IndexOutOfBoundsException("The index (" + index + ") exceeds the array size (" + size + ")");
+        if (index < 0 || index >= size)
+            throw new IndexOutOfBoundsException("The index (" + index + ") is out of bounds of the size (" + size + ")");
         Object oldValue = array[index];
         array[index] = value;
         return oldValue;
@@ -70,10 +82,14 @@ public class ArrayList implements List {
     }
 
     @Override
-    public int size() { return size; }
+    public int size() {
+        return size;
+    }
 
     @Override
-    public boolean isEmpty() { return size == 0; }
+    public boolean isEmpty() {
+        return size == 0;
+    }
 
     @Override
     public boolean contains(Object value) {
@@ -85,7 +101,7 @@ public class ArrayList implements List {
         if (value == null) return -1;
         for (int i = 0; i < size; i++) {
             Object valueInArray = array[i];
-            if (value.equals(valueInArray)) return i;
+            if (Objects.equals(value, valueInArray)) return i;
         }
         return -1;
     }
@@ -93,22 +109,11 @@ public class ArrayList implements List {
     @Override
     public int lastIndexOf(Object value) {
         if (value == null) return -1;
-        for (int i = size - 1; i >= 0 ; i--) {
+        for (int i = size - 1; i >= 0; i--) {
             Object valueInArray = array[i];
-            if (value.equals(valueInArray)) return i;
+            if (Objects.equals(value, valueInArray)) return i;
         }
         return -1;
-    }
-
-    private void grow() {
-        if(size == array.length) {
-            int newArrayLength = (int) (array.length * 1.5);
-            Object[] newArray = new Object[newArrayLength];
-            for (int i = 0; i < array.length; i++) {
-                newArray[i] = array[i];
-            }
-            array = newArray;
-        }
     }
 
     @Override
@@ -128,4 +133,15 @@ public class ArrayList implements List {
 //        string.append("]");
 //        return string.toString();
 //    }
+
+    private void grow() {
+        if (size == array.length) {
+            int newArrayLength = (int) (array.length * 1.5);
+            Object[] newArray = new Object[newArrayLength];
+            for (int i = 0; i < array.length; i++) {
+                newArray[i] = array[i];
+            }
+            array = newArray;
+        }
+    }
 }
