@@ -1,5 +1,7 @@
 package com.denysov.datastructures.list;
 
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.StringJoiner;
 
@@ -203,7 +205,32 @@ public class LinkedList implements List {
             stringJoiner.add(String.valueOf(current.value));
             current = current.next;
         }
+
         return stringJoiner.toString();
     }
 
+    //    todo neds tests
+    @Override
+    public Iterator iterator() {
+        return new MyIterator();
+    }
+
+    private class MyIterator implements Iterator {
+        Node current = head;
+
+        @Override
+        public boolean hasNext() {
+            return current != null;
+        }
+
+        @Override
+        public Object next() {
+            if (!hasNext()) {
+                throw new NoSuchElementException("No more elements in the LinkedList");
+            }
+            Object value = current.value;
+            current = current.next;
+            return value;
+        }
+    }
 }

@@ -1,5 +1,7 @@
 package com.denysov.datastructures.list;
 
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.StringJoiner;
 
@@ -36,9 +38,10 @@ public class ArrayList implements List {
         if (index < 0 || index > size)
             throw new IndexOutOfBoundsException("The index (" + index + ") is out of bounds of the size (" + size + ")");
         grow();
-        for (int i = size; i > index; i--) {
-            array[i] = array[i - 1];
-        }
+//        for (int i = size; i > index; i--) {
+//            array[i] = array[i - 1];
+//        }
+        System.arraycopy(array, index, array, index + 1, size - index);
         array[index] = value;
         size++;
     }
@@ -142,6 +145,30 @@ public class ArrayList implements List {
                 newArray[i] = array[i];
             }
             array = newArray;
+        }
+    }
+
+    //    todo neds tests
+    @Override
+    public Iterator iterator() {
+        return new MyIterator();
+    }
+
+    private class MyIterator implements Iterator {
+        private int index;
+
+        @Override
+        public boolean hasNext() {
+            return index < size;
+        }
+
+        @Override
+        public Object next() {
+            if (!hasNext()) {
+                throw new NoSuchElementException("No more elements in the ArrayList");
+            }
+            index++;
+            return array[index - 1];
         }
     }
 }

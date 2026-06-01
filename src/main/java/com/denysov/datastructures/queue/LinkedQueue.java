@@ -4,6 +4,7 @@ import java.util.Objects;
 import java.util.StringJoiner;
 
 public class LinkedQueue implements Queue {
+//    есть переделанный вариант с вложенным классом в package com.denysov.inner.queue;
 
     private Node head;
     private int size;
