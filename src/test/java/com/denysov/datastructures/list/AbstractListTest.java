@@ -4,10 +4,10 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+
 import static org.junit.jupiter.api.Assertions.*;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public abstract class AbstractListTest {
     private List list;
@@ -18,7 +18,7 @@ public abstract class AbstractListTest {
     }
 
     protected abstract List getList();
-    
+
     // from ArrayListTest
     @Test
     public void testAddToListTwoValues() {
@@ -63,17 +63,18 @@ public abstract class AbstractListTest {
 
     @Test
     public void testAddThrowExceptionWhenIndexLessThanZero() {
-        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> {
+        assertThrows(IndexOutOfBoundsException.class, () -> {
             list.add("A", -1); // потрібно погугліти як коректно перевірити саме цю помилку (ексепшен викидуєтсья й на іншу помилку)
         });
     }
 
     @Test
     public void testAddThrowExceptionWhenIndexLargerThanSize() {
-        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> {
-            ;list.add("B", 3);
+        assertThrows(IndexOutOfBoundsException.class, () -> {
+            ;
+            list.add("B", 3);
         });
-        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> {
+        assertThrows(IndexOutOfBoundsException.class, () -> {
             list.add("C", 10);
         });
     }
@@ -96,13 +97,13 @@ public abstract class AbstractListTest {
         list.add("B");
         list.add("C");
 
-        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> {
+        assertThrows(IndexOutOfBoundsException.class, () -> {
             list.remove(-1);
         });
-        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> {
+        assertThrows(IndexOutOfBoundsException.class, () -> {
             list.remove(-3);
         });
-        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> {
+        assertThrows(IndexOutOfBoundsException.class, () -> {
             list.remove(10);
         });
     }
@@ -113,13 +114,13 @@ public abstract class AbstractListTest {
         list.add("B");
         list.add("C");
 
-        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> {
+        assertThrows(IndexOutOfBoundsException.class, () -> {
             list.get(-1);
         });
-        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> {
+        assertThrows(IndexOutOfBoundsException.class, () -> {
             list.get(4);
         });
-        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> {
+        assertThrows(IndexOutOfBoundsException.class, () -> {
             list.get(10);
         });
     }
@@ -146,10 +147,10 @@ public abstract class AbstractListTest {
         list.add("B");
         list.add("C");
 
-        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> {
+        assertThrows(IndexOutOfBoundsException.class, () -> {
             list.set("D", -1);
         });
-        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> {
+        assertThrows(IndexOutOfBoundsException.class, () -> {
             list.set("D", 5);
         });
     }
@@ -216,7 +217,7 @@ public abstract class AbstractListTest {
 
         assertEquals("[A, B, C]", list.toString());
     }
-    
+
     // from LinkedListTest
     @Test
     public void testAddAndGetValueReturnSize() {
@@ -230,8 +231,8 @@ public abstract class AbstractListTest {
         assertEquals("A", list.get(0));
         assertEquals("B", list.get(1));
         assertEquals("E", list.get(4));
-        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> list.add("F", -1));
-        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> list.get(5));
+        assertThrows(IndexOutOfBoundsException.class, () -> list.add("F", -1));
+        assertThrows(IndexOutOfBoundsException.class, () -> list.get(5));
     }
 
     @Test
@@ -245,13 +246,13 @@ public abstract class AbstractListTest {
 
         assertEquals(1, list.size());
         assertEquals("A", list.get(0));
-        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> list.get(1));
+        assertThrows(IndexOutOfBoundsException.class, () -> list.get(1));
         assertFalse(list.isEmpty());
 
         assertEquals("A", list.remove(0));
 
         assertEquals(0, list.size());
-        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> list.get(0));
+        assertThrows(IndexOutOfBoundsException.class, () -> list.get(0));
         assertTrue(list.isEmpty());
 
         list.add("C");
@@ -259,7 +260,7 @@ public abstract class AbstractListTest {
         list.clear();
 
         assertEquals(0, list.size());
-        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> list.get(0));
+        assertThrows(IndexOutOfBoundsException.class, () -> list.get(0));
         assertTrue(list.isEmpty());
     }
 
@@ -274,8 +275,8 @@ public abstract class AbstractListTest {
         assertTrue(list.contains("B"));
         assertFalse(list.contains("C"));
         assertFalse(list.contains(null));
-        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> list.set("D", -1));
-        Assertions.assertThrows(IndexOutOfBoundsException.class, () -> list.set("D", 2));
+        assertThrows(IndexOutOfBoundsException.class, () -> list.set("D", -1));
+        assertThrows(IndexOutOfBoundsException.class, () -> list.set("D", 2));
     }
 
     @Test
@@ -300,5 +301,34 @@ public abstract class AbstractListTest {
 
         assertEquals("[A, B, C]", list.toString());
     }
-    
+
+    @Test
+    public void testIterator() {
+        list.add("A");
+        list.add("B");
+        list.add("C");
+
+        Iterator iterator = list.iterator();
+        assertTrue(iterator.hasNext());
+        assertEquals("A", iterator.next());
+        assertTrue(iterator.hasNext());
+        assertEquals("B", iterator.next());
+        assertTrue(iterator.hasNext());
+        assertEquals("C", iterator.next());
+        assertFalse(iterator.hasNext());
+
+        StringBuilder stringBuilder = new StringBuilder();
+        for (Object object : list) {
+            stringBuilder.append(object);
+        }
+        assertEquals("ABC", stringBuilder.toString());
+    }
+
+    @Test
+    public void testIteratorOnEmptyList() {
+        Iterator iterator = list.iterator();
+        assertFalse(iterator.hasNext());
+
+        assertThrows(NoSuchElementException.class, () -> iterator.next());
+    }
 }

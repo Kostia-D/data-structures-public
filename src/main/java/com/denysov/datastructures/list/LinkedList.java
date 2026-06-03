@@ -209,7 +209,6 @@ public class LinkedList implements List {
         return stringJoiner.toString();
     }
 
-    //    todo neds tests
     @Override
     public Iterator iterator() {
         return new MyIterator();

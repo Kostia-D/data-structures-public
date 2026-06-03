@@ -148,7 +148,6 @@ public class ArrayList implements List {
         }
     }
 
-    //    todo neds tests
     @Override
     public Iterator iterator() {
         return new MyIterator();
