@@ -3,19 +3,19 @@ package com.denysov.datastructures.queue;
 import java.util.Objects;
 import java.util.StringJoiner;
 
-public class LinkedQueue implements Queue {
+public class LinkedQueue<T> implements Queue<T> {
 //    есть переделанный вариант с вложенным классом в package com.denysov.inner.queue;
 
-    private Node head;
+    private Node<T> head;
     private int size;
 
     @Override
-    public void enqueue(Object value) {
-        Node newNode = new Node(value);
+    public void enqueue(T value) {
+        Node<T> newNode = new Node<>(value);
         if (isEmpty()) {
             head = newNode;
         } else {
-            Node current = head;
+            Node<T> current = head;
             while (current.next != null) {
                 current = current.next;
             }
@@ -25,19 +25,19 @@ public class LinkedQueue implements Queue {
     }
 
     @Override
-    public Object dequeue() {
+    public T dequeue() {
         if (size == 0) {
             throw new IllegalStateException();
         }
-        Object result = head.value;
+        T result = head.value;
         head = head.next;
         size--;
         return result;
     }
 
     @Override
-    public Object peek() {
-        Object result = head.value;
+    public T peek() {
+        T result = head.value;
         return result;
     }
 
@@ -52,8 +52,8 @@ public class LinkedQueue implements Queue {
     }
 
     @Override
-    public boolean contains(Object value) {
-        Node current = head;
+    public boolean contains(T value) {
+        Node<T> current = head;
         while (current != null) {
             if (Objects.equals(value, current.value)) {
                 return true;
@@ -72,7 +72,7 @@ public class LinkedQueue implements Queue {
     @Override
     public String toString() {
         StringJoiner stringJoiner = new StringJoiner(", ", "[", "]");
-        Node current = head;
+        Node<T> current = head;
         while (current != null) {
             stringJoiner.add(current.value.toString());
             current = current.next;
