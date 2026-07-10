@@ -6,9 +6,9 @@ public class Test {
         Container<Integer> intContainer = new Container<>();
 
         stringContainer.setValue("Hello");
-        stringContainer.setValue(10); // compilation error
+//        stringContainer.setValue(10); // compilation error
 
-        intContainer.setValue("Hello");  // compilation error
+//        intContainer.setValue("Hello");  // compilation error
         intContainer.setValue(10);
 
         String str = stringContainer.getValue();

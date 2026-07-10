@@ -1,15 +1,15 @@
 package com.denysov.datastructures.queue;
 
-public class ArrayQueue implements Queue {
+public class ArrayQueue<T> implements Queue<T> {
     private int size;
-    private Object[] array;
+    private T[] array;
 
-    public ArrayQueue() { array = new Object[10]; }
+    public ArrayQueue() { array = (T[]) new Object[10]; }
 
-    public ArrayQueue(int initialCapacity) { array = new Object[initialCapacity]; }
+    public ArrayQueue(int initialCapacity) { array = (T[]) new Object[initialCapacity]; }
 
     @Override
-    public void enqueue(Object value) {
+    public void enqueue(T value) {
         ensureCapacity();
         array[size] = value;
         size ++;
@@ -17,7 +17,7 @@ public class ArrayQueue implements Queue {
 
     private void ensureCapacity() {
         if (array.length == size) {
-            Object[] newArray = new Object[array.length * 2];
+            T[] newArray = (T[]) new Object[array.length * 2];
             for (int i = 0; i < array.length; i ++) {
                 newArray[i] = array[i];
             }
@@ -26,11 +26,11 @@ public class ArrayQueue implements Queue {
     }
 
     @Override
-    public Object dequeue() {
+    public T dequeue() {
         if(isEmpty()) {
             throw new IllegalStateException("Queue is empty!");
         }
-        Object result = array[0];
+        T result = array[0];
         for (int i = 0; i < size - 1; i++) {
             array[i] = array[i + 1];
         }
@@ -39,7 +39,7 @@ public class ArrayQueue implements Queue {
     }
 
     @Override
-    public Object peek() {
+    public T peek() {
         if(isEmpty()) {
             throw new IllegalStateException("Queue is empty!");
         }
@@ -53,10 +53,10 @@ public class ArrayQueue implements Queue {
     public boolean isEmpty() { return size == 0; }
 
     @Override
-    public boolean contains(Object value) {
+    public boolean contains(T value) {
         if (value == null) return false;
         for (int i = 0; i < size; i++) {
-            Object valueInQueue = array[i];
+            T valueInQueue = array[i];
             if (value.equals(valueInQueue)) return true;
         }
         return false;

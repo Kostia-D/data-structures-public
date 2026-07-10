@@ -5,10 +5,10 @@ import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.StringJoiner;
 
-public class ArrayList implements List {
+public class ArrayList<T> implements List<T> {
     private static final int DEFAULT_INITIAL_CAPACITY = 10;
 
-    private Object[] array;
+    private T[] array;
     private int size;
 
     public final int size2 = 10; // використовувалось для теста рефлексії в Test.java
@@ -22,11 +22,11 @@ public class ArrayList implements List {
     }
 
     public ArrayList(int initialCapacity) {
-        this.array = new Object[initialCapacity];
+        this.array = (T[]) new Object[initialCapacity];
     }
 
     @Override
-    public void add(Object value) {
+    public void add(T value) {
 //        ensureCapacity();
 //        array[size] = value;
 //        size++;
@@ -34,7 +34,7 @@ public class ArrayList implements List {
     }
 
     @Override
-    public void add(Object value, int index) {
+    public void add(T value, int index) {
         if (index < 0 || index > size)
             throw new IndexOutOfBoundsException("The index (" + index + ") is out of bounds of the size (" + size + ")");
         grow();
@@ -47,10 +47,10 @@ public class ArrayList implements List {
     }
 
     @Override
-    public Object remove(int index) {
+    public T remove(int index) {
         if (index < 0 || index >= size)
             throw new IndexOutOfBoundsException("The index (" + index + ") is out of bounds of the size (" + size + ")");
-        Object removeValue = array[index];
+        T removeValue = array[index];
 //        for (int i = index; i < size - 1; i++) {
 //            array[i] = array[i + 1];
 //        }
@@ -61,17 +61,17 @@ public class ArrayList implements List {
     }
 
     @Override
-    public Object get(int index) {
+    public T get(int index) {
         if (index < 0 || index >= size)
             throw new IndexOutOfBoundsException("The index (" + index + ") is out of bounds of the size (" + size + ")");
         return array[index];
     }
 
     @Override
-    public Object set(Object value, int index) {
+    public T set(T value, int index) {
         if (index < 0 || index >= size)
             throw new IndexOutOfBoundsException("The index (" + index + ") is out of bounds of the size (" + size + ")");
-        Object oldValue = array[index];
+        T oldValue = array[index];
         array[index] = value;
         return oldValue;
     }
@@ -95,26 +95,22 @@ public class ArrayList implements List {
     }
 
     @Override
-    public boolean contains(Object value) {
+    public boolean contains(T value) {
         return indexOf(value) != -1;
     }
 
     @Override
-    public int indexOf(Object value) {
-        if (value == null) return -1;
+    public int indexOf(T value) {
         for (int i = 0; i < size; i++) {
-            Object valueInArray = array[i];
-            if (Objects.equals(value, valueInArray)) return i;
+            if (Objects.equals(value, array[i])) return i;
         }
         return -1;
     }
 
     @Override
-    public int lastIndexOf(Object value) {
-        if (value == null) return -1;
+    public int lastIndexOf(T value) {
         for (int i = size - 1; i >= 0; i--) {
-            Object valueInArray = array[i];
-            if (Objects.equals(value, valueInArray)) return i;
+            if (Objects.equals(value, array[i])) return i;
         }
         return -1;
     }
@@ -139,21 +135,22 @@ public class ArrayList implements List {
 
     private void grow() {
         if (size == array.length) {
-            int newArrayLength = (int) (array.length * 1.5);
-            Object[] newArray = new Object[newArrayLength];
-            for (int i = 0; i < array.length; i++) {
-                newArray[i] = array[i];
-            }
-            array = newArray;
+            int newArrayLength = (int) (array.length * 1.5) + 1;
+            T[] newArray = (T[]) new Object[newArrayLength];
+            System.arraycopy(array, 0, newArray, 0, array.length);
+//            for (int i = 0; i < array.length; i++) {
+//                newArray[i] = array[i];
+//            }
+//            array = newArray;
         }
     }
 
     @Override
-    public Iterator iterator() {
+    public Iterator<T> iterator() {
         return new MyIterator();
     }
 
-    private class MyIterator implements Iterator {
+    private class MyIterator implements Iterator<T> {
         private int index;
 
         @Override
@@ -162,7 +159,7 @@ public class ArrayList implements List {
         }
 
         @Override
-        public Object next() {
+        public T next() {
             if (!hasNext()) {
                 throw new NoSuchElementException("No more elements in the ArrayList");
             }

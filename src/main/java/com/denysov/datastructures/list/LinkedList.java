@@ -5,24 +5,24 @@ import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.StringJoiner;
 
-public class LinkedList implements List {
+public class LinkedList<T> implements List<T> {
 
-    private Node head;
-    private Node tail;
+    private Node<T> head;
+    private Node<T> tail;
     private int size;
 
 
     @Override
-    public void add(Object value) {
+    public void add(T value) {
         add(value, size);
     }
 
     @Override
-    public void add(Object value, int index) {
+    public void add(T value, int index) {
         if (index < 0 || index > size) {
             throw new IndexOutOfBoundsException("The index (" + index + ") is out of bounds of the size (" + size + ")");
         }
-        Node newNode = new Node(value);
+        Node<T> newNode = new Node<>(value);
         if (size == 0) {
             head = tail = newNode;
         } else if (index == 0) {
@@ -34,7 +34,7 @@ public class LinkedList implements List {
             newNode.prev = tail;
             tail = newNode;
         } else {
-            Node current = head;
+            Node<T> current = head;
             if (index < size / 2) {
                 for (int i = 0; i < index; i++) {
                     current = current.next;
@@ -54,50 +54,49 @@ public class LinkedList implements List {
     }
 
     @Override
-    public Object remove(int index) {
+    public T remove(int index) {
         if (index < 0 || index > size - 1) {
             throw new IndexOutOfBoundsException("The index (" + index + ") is out of bounds of the size (" + size + ")");
         }
-        Node removed;
+        Node<T> removed;
         if (size == 1) {
             removed = head;
             clear();
             return removed.value;
-        }
-        if (index == 0) {
+        } else if (index == 0) {
             removed = head;
             head.next.prev = null;
             head = head.next;
             size--;
             return removed.value;
-        }
-        if (index == size - 1) {
+        } else if (index == size - 1) {
             removed = tail;
             tail.prev.next = null;
             tail = tail.prev;
             size--;
             return removed.value;
-        }
-        Node current = head;
-        if (index < size / 2) {
-            for (int i = 0; i < index; i++) {
-                current = current.next;
-            }
         } else {
-            current = tail;
-            for (int i = size - 1; i > index; i--) {
-                current = current.prev;
+            Node<T> current = head;
+            if (index < size / 2) {
+                for (int i = 0; i < index; i++) {
+                    current = current.next;
+                }
+            } else {
+                current = tail;
+                for (int i = size - 1; i > index; i--) {
+                    current = current.prev;
+                }
             }
+            removed = current;
+            current.prev.next = current.next;
+            current.next.prev = current.prev;
         }
-        removed = current;
-        current.prev.next = current.next;
-        current.next.prev = current.prev;
         size--;
         return removed.value;
     }
 
     @Override
-    public Object get(int index) {
+    public T get(int index) {
         if (index < 0 || index > size - 1) {
             throw new IndexOutOfBoundsException("The index (" + index + ") is out of bounds of the size (" + size + ")");
         }
@@ -117,7 +116,7 @@ public class LinkedList implements List {
 //        return getFromHead(index - 1, node.next);
 //    }
 
-        Node current = head;
+        Node<T> current = head;
         if (index < size / 2) {
             for (int i = 0; i < index; i++) {
                 current = current.next;
@@ -132,11 +131,11 @@ public class LinkedList implements List {
     }
 
     @Override
-    public Object set(Object value, int index) {
+    public T set(T value, int index) {
         if (index < 0 || index > size - 1) {
             throw new IndexOutOfBoundsException("The index (" + index + ") is out of bounds of the size (" + size + ")");
         }
-        Node current = head;
+        Node<T> current = head;
         if (index < size / 2) {
             for (int i = 0; i < index; i++) {
                 current = current.next;
@@ -147,7 +146,7 @@ public class LinkedList implements List {
                 current = current.prev;
             }
         }
-        Object oldValue = current.value;
+        T oldValue = current.value;
         current.value = value;
         return oldValue;
     }
@@ -169,13 +168,13 @@ public class LinkedList implements List {
     }
 
     @Override
-    public boolean contains(Object value) {
+    public boolean contains(T value) {
         return indexOf(value) != -1;
     }
 
     @Override
-    public int indexOf(Object value) {
-        Node current = head;
+    public int indexOf(T value) {
+        Node<T> current = head;
         for (int i = 0; i < size; i++) {
             if (Objects.equals(value, current.value)) {
                 return i;
@@ -186,8 +185,8 @@ public class LinkedList implements List {
     }
 
     @Override
-    public int lastIndexOf(Object value) {
-        Node current = tail;
+    public int lastIndexOf(T value) {
+        Node<T> current = tail;
         for (int i = size - 1; i >= 0; i--) {
             if (Objects.equals(value, current.value)) {
                 return i;
@@ -200,22 +199,25 @@ public class LinkedList implements List {
     @Override
     public String toString() {
         StringJoiner stringJoiner = new StringJoiner(", ", "[", "]");
-        Node current = head;
-        for (int i = 0; i < size; i++) {
-            stringJoiner.add(String.valueOf(current.value));
-            current = current.next;
+        for (T value : this) {
+            stringJoiner.add(String.valueOf(value));
         }
+//        Node<T> current = head;
+//        for (int i = 0; i < size; i++) {
+//            stringJoiner.add(String.valueOf(current.value));
+//            current = current.next;
+//        }
 
         return stringJoiner.toString();
     }
 
     @Override
-    public Iterator iterator() {
+    public Iterator<T> iterator() {
         return new MyIterator();
     }
 
-    private class MyIterator implements Iterator {
-        Node current = head;
+    private class MyIterator implements Iterator<T> {
+        Node<T> current = head;
 
         @Override
         public boolean hasNext() {
@@ -223,11 +225,11 @@ public class LinkedList implements List {
         }
 
         @Override
-        public Object next() {
+        public T next() {
             if (!hasNext()) {
                 throw new NoSuchElementException("No more elements in the LinkedList");
             }
-            Object value = current.value;
+            T value = current.value;
             current = current.next;
             return value;
         }
