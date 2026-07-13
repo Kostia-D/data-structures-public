@@ -6,8 +6,14 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class LinkedQueueTest {
+public class LinkedQueueTest extends AbstractQueueTest {
 
+    @Override
+    protected Queue getQueue(){
+        return new LinkedQueue();
+    }
+
+    /*
     private LinkedQueue queue;
 
     @BeforeEach
@@ -103,5 +109,5 @@ public class LinkedQueueTest {
 
         assertTrue(queue.contains("B"));
     }
-
+*/
 }

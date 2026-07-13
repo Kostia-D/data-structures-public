@@ -15,8 +15,14 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class ArrayQueueTest {
+public class ArrayQueueTest extends AbstractQueueTest {
 
+    @Override
+    protected Queue getQueue() {
+        return new ArrayQueue();
+    }
+
+    /*
     @DisplayName("test enqueue and dequeue work correctly and change size clear and verify is empty")
     @Test
     public void testEnqueueAndDequeueWorkCorrectlyAndChangeSizeClearAndIsEmpty() {
@@ -68,7 +74,7 @@ public class ArrayQueueTest {
     }
 
     @Test
-    public void testContainsReturnFalseWhenChackNull() {
+    public void testContainsReturnFalseWhenCheckNull() {
         ArrayQueue arrayQueue = new ArrayQueue();
         arrayQueue.enqueue("A");
 
@@ -109,25 +115,5 @@ public class ArrayQueueTest {
             arrayqueue.peek();
         });
     }
-
-    @Test
-    public void test() {
-        ArrayQueue arrayQueue = new ArrayQueue();
-        for (int i = 0; i < 10; i++) {
-            arrayQueue.enqueue(i);
-
-        }
-        for (int i = 0; i < 10; i++) {
-            System.out.println(arrayQueue.dequeue());
-        }
-
-        for (int i = 0; i < 10; i++) {
-            arrayQueue.enqueue(i);
-
-        }
-        for (int i = 0; i < 10; i++) {
-            System.out.println(arrayQueue.dequeue());
-        }
-
-    }
+     */
 }

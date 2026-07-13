@@ -1,6 +1,5 @@
 package com.denysov.datastructures.list;
 
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -13,8 +12,7 @@ public abstract class AbstractListTest {
     private List list;
 
     @BeforeEach
-    public void before() {
-        list = getList();
+    public void before() {list = getList();
     }
 
     protected abstract List getList();

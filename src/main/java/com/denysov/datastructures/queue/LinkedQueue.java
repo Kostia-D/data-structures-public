@@ -27,7 +27,7 @@ public class LinkedQueue<T> implements Queue<T> {
     @Override
     public T dequeue() {
         if (size == 0) {
-            throw new IllegalStateException();
+            throw new IllegalStateException("Queue is empty!");
         }
         T result = head.value;
         head = head.next;
@@ -37,6 +37,9 @@ public class LinkedQueue<T> implements Queue<T> {
 
     @Override
     public T peek() {
+        if (size == 0) {
+            throw new IllegalStateException("Queue is empty!");
+        }
         T result = head.value;
         return result;
     }
