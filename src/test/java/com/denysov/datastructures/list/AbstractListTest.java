@@ -9,13 +9,13 @@ import java.util.NoSuchElementException;
 import static org.junit.jupiter.api.Assertions.*;
 
 public abstract class AbstractListTest {
-    private List list;
+    private List<String> list;
 
     @BeforeEach
     public void before() {list = getList();
     }
 
-    protected abstract List getList();
+    protected abstract List<String> getList();
 
     // from ArrayListTest
     @Test
@@ -306,7 +306,7 @@ public abstract class AbstractListTest {
         list.add("B");
         list.add("C");
 
-        Iterator iterator = list.iterator();
+        Iterator<String> iterator = list.iterator();
         assertTrue(iterator.hasNext());
         assertEquals("A", iterator.next());
         assertTrue(iterator.hasNext());
@@ -324,7 +324,7 @@ public abstract class AbstractListTest {
 
     @Test
     public void testIteratorOnEmptyList() {
-        Iterator iterator = list.iterator();
+        Iterator<String> iterator = list.iterator();
         assertFalse(iterator.hasNext());
 
         assertThrows(NoSuchElementException.class, () -> iterator.next());

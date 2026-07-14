@@ -6,7 +6,8 @@ public class ArrayQueue<T> implements Queue<T> {
 
     public ArrayQueue() { array = (T[]) new Object[10]; }
 
-    public ArrayQueue(int initialCapacity) { array = (T[]) new Object[initialCapacity]; }
+    public ArrayQueue(int initialCapacity) {
+        this.array = (T[]) new Object[initialCapacity]; }
 
     @Override
     public void enqueue(T value) {

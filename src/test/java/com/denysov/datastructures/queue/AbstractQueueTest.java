@@ -15,14 +15,18 @@ import static org.junit.jupiter.api.Assertions.*;
 //    public void before() { queue = new ArrayQueue();
 //    }
 
-    public abstract class AbstractQueueTest {
-        private Queue queue;
+public abstract class AbstractQueueTest {
+    private Queue<String> queue;
 
-        @BeforeEach
-        public void before() { queue = getQueue();
-        }
+    @BeforeEach
+    public void before() {
+        queue = getQueue();
+    }
 
-        protected abstract Queue getQueue();
+    protected abstract Queue<String> getQueue();
+
+
+//    todo ********* ПОЧИСТИТЬ ТЕСТЫ ОТ ВОЗМОЖНЫЙ ПОВТОРЕНИЙ *********
 
     @DisplayName("test enqueue and dequeue work correctly and change size clear and verify is empty")
     @Test
@@ -45,7 +49,15 @@ import static org.junit.jupiter.api.Assertions.*;
         queue.enqueue("A");
         queue.enqueue("B");
         queue.enqueue("C");
+        queue.enqueue("D");
         queue.enqueue("E");
+        queue.enqueue("F");
+        queue.enqueue("G");
+        queue.enqueue("H");
+        queue.enqueue("I");
+        queue.enqueue("J");
+        queue.enqueue("K");
+        queue.enqueue("L");
     }
 
     @Test

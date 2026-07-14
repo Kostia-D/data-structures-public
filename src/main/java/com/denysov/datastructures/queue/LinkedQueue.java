@@ -7,19 +7,21 @@ public class LinkedQueue<T> implements Queue<T> {
 //    есть переделанный вариант с вложенным классом в package com.denysov.inner.queue;
 
     private Node<T> head;
+    private Node<T> tail;
     private int size;
 
     @Override
     public void enqueue(T value) {
         Node<T> newNode = new Node<>(value);
         if (isEmpty()) {
-            head = newNode;
+            head = tail = newNode;
         } else {
-            Node<T> current = head;
-            while (current.next != null) {
-                current = current.next;
-            }
-            current.next = newNode;
+            tail = tail.next = newNode;
+//            Node<T> current = head;
+//            while (current.next != null) {
+//                current = current.next;
+//            }
+//            current.next = newNode;
         }
         size++;
     }
@@ -32,6 +34,9 @@ public class LinkedQueue<T> implements Queue<T> {
         T result = head.value;
         head = head.next;
         size--;
+        if (size == 0) {
+            head = tail = null;
+        }
         return result;
     }
 
@@ -68,7 +73,7 @@ public class LinkedQueue<T> implements Queue<T> {
 
     @Override
     public void clear() {
-        head = null;
+        head = tail = null;
         size = 0;
     }
 
