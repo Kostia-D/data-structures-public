@@ -21,6 +21,10 @@ public class ArrayList<T> implements List<T> {
         this(DEFAULT_INITIAL_CAPACITY);
     }
 
+    @SuppressWarnings("unchecked") // с этой аннотацией нужно быть очень аккуратно,
+    // в исключительных случаях можно ставить над строками,
+    // стараться не ставить над методами, тем более над классами
+    // по-хорошему нужно еще добавлять коммент о ее назначении
     public ArrayList(int initialCapacity) {
         this.array = (T[]) new Object[initialCapacity];
     }
@@ -118,11 +122,19 @@ public class ArrayList<T> implements List<T> {
     @Override
     public String toString() {
         StringJoiner stringJoiner = new StringJoiner(", ", "[", "]");
-        for (int i = 0; i < size; i++) {
-            stringJoiner.add(String.valueOf(array[i]));
+
+        Iterator<T> iterator = iterator();
+        while (iterator.hasNext()) {
+            stringJoiner.add(String.valueOf(iterator.next()));
         }
+
+//        for (int i = 0; i < size; i++) {
+//            stringJoiner.add(String.valueOf(array[i]));
+//        }
         return stringJoiner.toString();
     }
+
+
 //        StringBuilder string = new StringBuilder();
 //        string.append("[");
 //        for (int i = 0; i < size; i++) {
@@ -136,12 +148,16 @@ public class ArrayList<T> implements List<T> {
     private void grow() {
         if (size == array.length) {
             int newArrayLength = (int) (array.length * 1.5) + 1;
+            @SuppressWarnings("unchecked") // с этой аннотацией нужно быть очень аккуратно,
+            // в исключительных случаях можно ставить над строками,
+            // стараться не ставить над методами, тем более над классами
+            // по-хорошему нужно еще добавлять коммент о ее назначении
             T[] newArray = (T[]) new Object[newArrayLength];
             System.arraycopy(array, 0, newArray, 0, array.length);
 //            for (int i = 0; i < array.length; i++) {
 //                newArray[i] = array[i];
 //            }
-//            array = newArray;
+            array = newArray;
         }
     }
 
