@@ -1,117 +1,128 @@
 package com.denysov.datastructures.stack;
 
-import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-// void push(Object value);
-// Object pop();
-// Object peek();
-// boolean contains(Object value);
-// int size();
-// boolean isEmpty();
-// void clear();
 public class ArrayStackTest {
+    private ArrayStack<String> arrayStack;
 
-    @Test
-    public void testPushAndPopWorkCorrectlyAndChangeSize(){
-        ArrayStack arrayStack = new ArrayStack();
+    @BeforeEach
+    public void before() {
+        arrayStack = new ArrayStack<>();
         arrayStack.push("A");
         arrayStack.push("B");
-
-        assertEquals(2, arrayStack.size());
-        assertEquals("B", arrayStack.pop());
-        assertEquals("A", arrayStack.pop());
-        assertEquals(0, arrayStack.size());
-        assertTrue(arrayStack.isEmpty());
     }
 
     @Test
-    public void testPushOverInitialCapacityAndPopWorkCorrectlyAndChangeSize(){
-        ArrayStack arrayStack = new ArrayStack(2);
-        arrayStack.push("A");
-        arrayStack.push("B");
-        arrayStack.push("C");
+    public void testConstructorWithInitialCapacityThrowsExceptionForNegativeValue() {
+        assertThrows(IllegalArgumentException.class, () -> new ArrayStack<>(-2));
+    }
 
+    @Test
+    public void testPushAndPopWorkCorrectlyAndChangeSize() {
+        assertEquals(2, arrayStack.size());
+        arrayStack.push(null);
         assertEquals(3, arrayStack.size());
+        assertNull(arrayStack.pop());
+        assertEquals(2, arrayStack.size());
+        assertEquals("B", arrayStack.pop());
+        assertEquals(1, arrayStack.size());
+        assertEquals("A", arrayStack.pop());
+        assertEquals(0, arrayStack.size());
+    }
+
+    @Test
+    public void testStackWithZeroInitialCapacityGrowsCorrectly() {
+        ArrayStack<String> arrayStack = new ArrayStack<>(0);
+        assertEquals(0, arrayStack.size());
+        arrayStack.push("A");
+        assertEquals(1, arrayStack.size());
+        arrayStack.push("B");
+        assertEquals(2, arrayStack.size());
+        arrayStack.push("C");
+        assertEquals(3, arrayStack.size());
+
         assertEquals("C", arrayStack.pop());
         assertEquals("B", arrayStack.pop());
         assertEquals("A", arrayStack.pop());
+        assertEquals(0, arrayStack.size());
+    }
 
+    @Test
+    public void testPeekWorkCorrectly() {
+        assertEquals(2, arrayStack.size());
+        assertEquals("B", arrayStack.peek());
+        assertEquals(2, arrayStack.size());
+        arrayStack.push(null);
+        assertEquals(3, arrayStack.size());
+        assertNull(arrayStack.peek());
+        assertEquals(3, arrayStack.size());
+    }
+
+    @Test
+    public void testEmptyWorkCorrectly() {
+        arrayStack.pop();
+        assertFalse(arrayStack.isEmpty());
+        arrayStack.pop();
+        assertTrue(arrayStack.isEmpty());
+    }
+
+    @Test
+    public void testIsEmptyReturnTrueOnStackAfterClear() {
+        arrayStack.clear();
         assertEquals(0, arrayStack.size());
         assertTrue(arrayStack.isEmpty());
+
+        arrayStack.push("C");
+        assertEquals("C", arrayStack.peek());
+        assertEquals(1, arrayStack.size());
     }
 
     @Test
-    public void testPushAndPeek(){
-        ArrayStack arrayStack = new ArrayStack();
-        arrayStack.push("A");
-        arrayStack.push("B");
-
-        assertEquals(2, arrayStack.size());
-        assertEquals("B", arrayStack.peek());
-        assertEquals("B", arrayStack.peek());
-        assertEquals(2, arrayStack.size());
-    }
-
-    @Test
-    public void testIsEmptyReturnTrueOnNewStack(){
-        ArrayStack arrayStack = new ArrayStack();
-
-        assertTrue(arrayStack.isEmpty());
-    }
-
-    @Test
-    public void testIsEmptyReturnFalseOnStackWithData(){
-        ArrayStack arrayStack = new ArrayStack();
-        arrayStack.push("A");
-
-        assertFalse(arrayStack.isEmpty());
-    }
-
-    @Test
-    public void testIsEmptyReturnTrueOnStackAfterClear(){
-        ArrayStack arrayStack = new ArrayStack();
-        arrayStack.push("A");
-        arrayStack.push("B");
-
+    public void testContainsWorkCorrectly() {
+        assertTrue(arrayStack.contains("A"));
+        assertFalse(arrayStack.contains("C"));
+        arrayStack.push(null);
+        assertTrue(arrayStack.contains(null));
         arrayStack.clear();
-
-        assertTrue(arrayStack.isEmpty());
-    }
-
-    @Test
-    public void testContainsReturnTrue(){
-        ArrayStack arrayStack = new ArrayStack();
-        arrayStack.push("A");
-        arrayStack.push("B");
-
-        assertTrue(arrayStack.contains(new String("A")));
-    }
-
-    @Test
-    public void testContainsReturnFalse(){
-        ArrayStack arrayStack = new ArrayStack();
-        arrayStack.push("A");
-        arrayStack.push("B");
-
-        assertFalse(arrayStack.contains("C"));
-    }
-
-    @Test
-    public void testContainsReturnFalseOnEmptyStack(){
-        ArrayStack arrayStack = new ArrayStack();
-
-        assertFalse(arrayStack.contains("C"));
+        assertFalse(arrayStack.contains("A"));
     }
 
     @Test
     public void testThrowIllegalStateExceptionWhenPopOnEmptyStack() {
-        ArrayStack arrayStack = new ArrayStack();
-        Assertions.assertThrows(IllegalStateException.class, () -> {
-            arrayStack.pop();
-        });
+        arrayStack.clear();
+        assertThrows(IllegalStateException.class, () -> arrayStack.pop());
+    }
 
+    @Test
+    public void testThrowIllegalStateExceptionWhenPeekOnEmptyStack() {
+        arrayStack.clear();
+        assertThrows(IllegalStateException.class, () -> arrayStack.peek());
+    }
+
+    @Test
+    public void testToStringWorkCorrectly() {
+        arrayStack.push(null);
+        assertEquals("[null, B, A]", arrayStack.toString());
+    }
+
+    @Test
+    public void testIteratorWorkCorrectly() {
+        arrayStack.push("C");
+        Iterator<String> iterator = arrayStack.iterator();
+
+        assertTrue(iterator.hasNext());
+        assertEquals("C", iterator.next());
+        assertTrue(iterator.hasNext());
+        assertEquals("B", iterator.next());
+        assertTrue(iterator.hasNext());
+        assertEquals("A", iterator.next());
+        assertFalse(iterator.hasNext());
+        assertThrows(NoSuchElementException.class, iterator::next);
     }
 }
