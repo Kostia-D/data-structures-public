@@ -55,10 +55,10 @@ public class ArrayQueue<T> implements Queue<T> {
 
     @Override
     public boolean contains(T value) {
-        if (value == null) return false;
+        if (value == null) return false; // подправить
         for (int i = 0; i < size; i++) {
             T valueInQueue = array[i];
-            if (value.equals(valueInQueue)) return true;
+            if (value.equals(valueInQueue)) return true; // подправить
         }
         return false;
     }

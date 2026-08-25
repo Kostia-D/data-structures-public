@@ -1,19 +1,12 @@
 package com.denysov.datastructures.queue;
 
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 
-//public class AbstractQueueTest {
-//
-//    private Queue queue;
-//
-//    @BeforeEach
-//    public void before() { queue = new ArrayQueue();
-//    }
+import static org.junit.jupiter.api.Assertions.*;
 
 public abstract class AbstractQueueTest {
     private Queue<String> queue;
@@ -21,104 +14,28 @@ public abstract class AbstractQueueTest {
     @BeforeEach
     public void before() {
         queue = getQueue();
+        queue.enqueue("A");
+        queue.enqueue("B");
+        queue.enqueue("C");
     }
 
     protected abstract Queue<String> getQueue();
 
-
-//    todo ********* ПОЧИСТИТЬ ТЕСТЫ ОТ ВОЗМОЖНЫЙ ПОВТОРЕНИЙ *********
-
-    @DisplayName("test enqueue and dequeue work correctly and change size clear and verify is empty")
-    @Test
-    public void testEnqueueAndDequeueWorkCorrectlyAndChangeSizeClearAndIsEmpty() {
-        queue.enqueue("A");
-        queue.enqueue("B");
-        queue.enqueue("C");
-
-        assertEquals(3, queue.size());
-        assertEquals("A", queue.dequeue());
-        assertEquals("B", queue.dequeue());
-        assertEquals(1, queue.size());
-        queue.clear();
-        assertEquals(0, queue.size());
-        assertTrue(queue.isEmpty());
-    }
-
-    @Test
-    public void testEnqueueOverInitialCapacity() {
-        queue.enqueue("A");
-        queue.enqueue("B");
-        queue.enqueue("C");
-        queue.enqueue("D");
-        queue.enqueue("E");
-        queue.enqueue("F");
-        queue.enqueue("G");
-        queue.enqueue("H");
-        queue.enqueue("I");
-        queue.enqueue("J");
-        queue.enqueue("K");
-        queue.enqueue("L");
-    }
-
     @Test
     public void testEnqueueAndDequeueWorkCorrectlyAndChangeSize() {
-        queue.enqueue("A");
-        queue.enqueue("B");
-
-        assertEquals(2, queue.size());
-        assertEquals("A", queue.dequeue());
-        assertEquals("B", queue.dequeue());
-        assertEquals(0, queue.size());
-        assertTrue(queue.isEmpty());
-    }
-
-    @Test
-    public void testEnqueueOverInitialCapacityAndDequeueWorkCorrectlyAndChangeSize() {
-        queue.enqueue("A");
-        queue.enqueue("B");
-        queue.enqueue("C");
-
         assertEquals(3, queue.size());
+        queue.enqueue("D");
+        assertEquals(4, queue.size());
+        queue.enqueue(null);
+        assertEquals(5, queue.size());
         assertEquals("A", queue.dequeue());
+        assertEquals(4, queue.size());
         assertEquals("B", queue.dequeue());
-        assertEquals("C", queue.dequeue());
-
-        assertEquals(0, queue.size());
-        assertTrue(queue.isEmpty());
+        assertEquals(3, queue.size());
     }
 
     @Test
-    public void testThrowIllegalStateExceptionWhenDequeueOnEmptyQueue() {
-        Assertions.assertThrows(IllegalStateException.class, () -> {
-            queue.dequeue();
-        });
-    }
-
-    @Test
-    public void testEmptyQueue() {
-        assertTrue(queue.isEmpty());
-        assertEquals(0, queue.size());
-    }
-
-    @Test
-    public void testDequeueEmptyQueue() {
-        assertTrue(queue.isEmpty());
-        Assertions.assertThrows(IllegalStateException.class, () -> queue.dequeue());
-    }
-
-    @Test
-    public void testPeekValue() {
-        queue.enqueue("A");
-        queue.enqueue("B");
-        assertEquals("A", queue.peek());
-    }
-
-    @Test
-    public void testEnqueueAndPeek() {
-        queue.enqueue("A");
-        queue.enqueue("B");
-        queue.enqueue("C");
-
+    public void testPeekWorkCorrectly() {
         assertEquals(3, queue.size());
         assertEquals("A", queue.peek());
         assertEquals(3, queue.size());
@@ -128,72 +45,65 @@ public abstract class AbstractQueueTest {
     }
 
     @Test
-    public void testThrowIllegalStateExceptionWhenPeekOnEmptyQueue() {
-        Assertions.assertThrows(IllegalStateException.class, () -> {
-            queue.peek();
-        });
+    public void testIsEmptyWorkCorrectly() {
+        assertEquals(3, queue.size());
+        assertFalse(queue.isEmpty());
+        assertEquals("A", queue.dequeue());
+        assertEquals("B", queue.dequeue());
+        assertEquals("C", queue.dequeue());
+        assertEquals(0, queue.size());
+        assertTrue(queue.isEmpty());
     }
 
     @Test
-    public void testContainsReturnTrue() {
-        queue.enqueue("A");
-        queue.enqueue("B");
-
+    public void testContainsWorkCorrectly() {
         assertTrue(queue.contains("A"));
-    }
-
-//    @Test
-//    public void testContainsValue() {
-//        queue.enqueue("A");
-//        queue.enqueue("B");
-//        queue.enqueue("C");
-//
-//        assertTrue(queue.contains("B"));
-//        assertFalse(queue.contains("D"));
-//
-//        Object a = queue.dequeue();
-//        assertTrue("A".equals(a));
-//
-//        assertTrue(queue.contains("B"));
-//    }
-
-    @Test
-    public void testContainsReturnFalse() {
-        queue.enqueue("A");
-        queue.enqueue("B");
-
-        assertFalse(queue.contains("C"));
-    }
-
-    @Test
-    public void testContainsReturnFalseWhenCheckNull() {
-        queue.enqueue("A");
-
+        assertFalse(queue.contains("D"));
+        queue.enqueue(null);
         assertFalse(queue.contains(null));
     }
 
     @Test
-    public void testClearQueue() {
-        assertTrue(queue.isEmpty());
-
-        queue.enqueue("A");
-        queue.enqueue("B");
-        queue.enqueue("C");
-        queue.enqueue("D");
-
-        assertFalse(queue.isEmpty());
-
+    public void testClearWorkCorrectly() {
+        assertEquals(3, queue.size());
         queue.clear();
-
+        assertEquals(0, queue.size());
         assertTrue(queue.isEmpty());
+
+        queue.enqueue("C");
+        assertEquals("C", queue.peek());
+        assertEquals(1, queue.size());
+    }
+
+    @Test
+    public void testThrowIllegalStateExceptionWhenDequeueOnEmptyQueue() {
+        queue.clear();
+        assertThrows(IllegalStateException.class, () -> queue.dequeue());
+    }
+
+    @Test
+    public void testThrowIllegalStateExceptionWhenPeekOnEmptyQueue() {
+        queue.clear();
+        assertThrows(IllegalStateException.class, () -> queue.peek());
     }
 
     @Test
     public void testToStringWorkCorrectly() {
-        queue.enqueue("A");
-        queue.enqueue("B");
-        queue.enqueue("C");
+        queue.enqueue(null);
+        assertEquals("[A, B, C, null]", queue.toString());
+    }
 
-        assertEquals("[A, B, C]", queue.toString());
+    @Test
+    public void testIteratorWorkCorrectly() {
+        Iterator<String> iterator = queue.iterator();
+
+        assertTrue(iterator.hasNext());
+        assertEquals("A", iterator.next());
+        assertTrue(iterator.hasNext());
+        assertEquals("B", iterator.next());
+        assertTrue(iterator.hasNext());
+        assertEquals("C", iterator.next());
+        assertFalse(iterator.hasNext());
+        assertThrows(NoSuchElementException.class, iterator::next);
     }
 }

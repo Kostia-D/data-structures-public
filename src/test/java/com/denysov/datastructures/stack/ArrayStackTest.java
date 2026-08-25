@@ -74,6 +74,7 @@ public class ArrayStackTest {
 
     @Test
     public void testIsEmptyReturnTrueOnStackAfterClear() {
+        assertEquals(2, arrayStack.size());
         arrayStack.clear();
         assertEquals(0, arrayStack.size());
         assertTrue(arrayStack.isEmpty());

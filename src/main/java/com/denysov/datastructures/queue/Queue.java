@@ -1,9 +1,5 @@
 package com.denysov.datastructures.queue;
 
-// FIFO * перший зайшов, перший вийшов
-// Enqueue - кладемо до черги
-// Dequeue - дістаємо із черги
-
 public interface Queue<T> {
     void enqueue(T value);
 
@@ -19,6 +15,5 @@ public interface Queue<T> {
 
     void clear();
 
-    // [A, B, C] if size = 3
     String toString();
 }
