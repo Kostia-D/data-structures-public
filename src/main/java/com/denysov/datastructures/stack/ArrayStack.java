@@ -31,7 +31,7 @@ public class ArrayStack<T> implements Stack<T> {
 
     @Override
     public T pop() {
-        checkNoEmpty();
+        checkNotEmpty();
         T result = array[size - 1];
         size--;
         array[size] = null;
@@ -40,15 +40,15 @@ public class ArrayStack<T> implements Stack<T> {
 
     @Override
     public T peek() {
-        checkNoEmpty();
+        checkNotEmpty();
         return array[size - 1];
     }
 
     @Override
     public boolean contains(T value) {
-        for (int i = 0; i < size; i++) {
-            T valueInStack = array[i];
-            if (Objects.equals(value, valueInStack)) {
+        Iterator<T> iterator = iterator();
+        while (iterator.hasNext()) {
+            if (Objects.equals(value, iterator.next())) {
                 return true;
             }
         }
@@ -76,25 +76,10 @@ public class ArrayStack<T> implements Stack<T> {
     @Override
     public String toString() {
         StringJoiner stringJoiner = new StringJoiner(", ", "[", "]");
-        Iterator<T> iterator = iterator();
-        while (iterator.hasNext()) {
-            stringJoiner.add(String.valueOf(iterator.next()));
+        for (T value : this) {
+            stringJoiner.add(String.valueOf(value));
         }
         return stringJoiner.toString();
-    }
-
-    private void ensureCapacity() {
-        if (array.length == size) {
-            T[] newArray = (T[]) new Object[(int) (array.length * 1.5) + 1];
-            System.arraycopy(array, 0, newArray, 0, array.length);
-            array = newArray;
-        }
-    }
-
-    private void checkNoEmpty() {
-        if (isEmpty()) {
-            throw new IllegalStateException("Stack is empty!");
-        }
     }
 
     @Override
@@ -118,6 +103,20 @@ public class ArrayStack<T> implements Stack<T> {
             T current = array[index];
             index--;
             return current;
+        }
+    }
+
+    private void ensureCapacity() {
+        if (array.length == size) {
+            T[] newArray = (T[]) new Object[(int) (array.length * 1.5) + 1];
+            System.arraycopy(array, 0, newArray, 0, array.length);
+            array = newArray;
+        }
+    }
+
+    private void checkNotEmpty() {
+        if (isEmpty()) {
+            throw new IllegalStateException("Stack is empty!");
         }
     }
 }

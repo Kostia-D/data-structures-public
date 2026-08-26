@@ -1,6 +1,6 @@
 package com.denysov.datastructures.queue;
 
-public interface Queue<T> {
+public interface Queue<T> extends Iterable<T>{
     void enqueue(T value);
 
     T dequeue();

@@ -1,10 +1,11 @@
 package com.denysov.datastructures.queue;
 
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.StringJoiner;
 
 public class LinkedQueue<T> implements Queue<T> {
-//    есть переделанный вариант с вложенным классом в package com.denysov.inner.queue;
 
     private Node<T> head;
     private Node<T> tail;
@@ -17,20 +18,13 @@ public class LinkedQueue<T> implements Queue<T> {
             head = tail = newNode;
         } else {
             tail = tail.next = newNode;
-//            Node<T> current = head;
-//            while (current.next != null) {
-//                current = current.next;
-//            }
-//            current.next = newNode;
         }
         size++;
     }
 
     @Override
     public T dequeue() {
-        if (size == 0) {
-            throw new IllegalStateException("Queue is empty!");
-        }
+        checkNotEmpty();
         T result = head.value;
         head = head.next;
         size--;
@@ -42,11 +36,8 @@ public class LinkedQueue<T> implements Queue<T> {
 
     @Override
     public T peek() {
-        if (size == 0) {
-            throw new IllegalStateException("Queue is empty!");
-        }
-        T result = head.value;
-        return result;
+        checkNotEmpty();
+        return head.value;
     }
 
     @Override
@@ -61,18 +52,23 @@ public class LinkedQueue<T> implements Queue<T> {
 
     @Override
     public boolean contains(T value) {
-        Node<T> current = head;
-        while (current != null) {
-            if (Objects.equals(value, current.value)) {
+        Iterator<T> iterator = iterator();
+        while (iterator.hasNext()) {
+            if (Objects.equals(value, iterator.next())) {
                 return true;
             }
-            current = current.next;
         }
         return false;
     }
 
     @Override
     public void clear() {
+        for (Node<T> current = head; current != null; ) {
+            Node<T> next = current.next;
+            current.value = null;
+            current.next = null;
+            current = next;
+        }
         head = tail = null;
         size = 0;
     }
@@ -80,11 +76,48 @@ public class LinkedQueue<T> implements Queue<T> {
     @Override
     public String toString() {
         StringJoiner stringJoiner = new StringJoiner(", ", "[", "]");
-        Node<T> current = head;
-        while (current != null) {
-            stringJoiner.add(current.value.toString());
-            current = current.next;
+        for (T value : this) {
+            stringJoiner.add(String.valueOf(value));
         }
         return stringJoiner.toString();
+    }
+
+    @Override
+    public Iterator<T> iterator() {
+        return new LinkedQueueIterator();
+    }
+
+    private class LinkedQueueIterator implements Iterator<T> {
+        Node<T> current = head;
+
+        @Override
+        public boolean hasNext() {
+            return current != null;
+        }
+
+        @Override
+        public T next() {
+            if (!hasNext()) {
+                throw new NoSuchElementException("No more elements in the LinkedQueue");
+            }
+            T value = current.value;
+            current = current.next;
+            return value;
+        }
+    }
+
+    private void checkNotEmpty() {
+        if (isEmpty()) {
+            throw new IllegalStateException("Queue is empty!");
+        }
+    }
+
+    private static class Node<T> {
+        T value;
+        Node<T> next;
+
+        public Node(T value) {
+            this.value = value;
+        }
     }
 }

@@ -60,7 +60,7 @@ public abstract class AbstractQueueTest {
         assertTrue(queue.contains("A"));
         assertFalse(queue.contains("D"));
         queue.enqueue(null);
-        assertFalse(queue.contains(null));
+        assertTrue(queue.contains(null));
     }
 
     @Test

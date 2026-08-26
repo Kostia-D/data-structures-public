@@ -1,64 +1,67 @@
 package com.denysov.datastructures.queue;
 
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+import java.util.Objects;
+import java.util.StringJoiner;
+
 public class ArrayQueue<T> implements Queue<T> {
+    private static final int DEFAULT_INITIAL_CAPACITY = 10;
+
     private int size;
     private T[] array;
 
-    public ArrayQueue() { array = (T[]) new Object[10]; }
+    public ArrayQueue() {
+        this(DEFAULT_INITIAL_CAPACITY);
+    }
 
     public ArrayQueue(int initialCapacity) {
-        this.array = (T[]) new Object[initialCapacity]; }
+        if (initialCapacity < 0) {
+            throw new IllegalArgumentException("Capacity cannot be less than 0");
+        }
+        this.array = (T[]) new Object[initialCapacity];
+    }
 
     @Override
     public void enqueue(T value) {
         ensureCapacity();
         array[size] = value;
-        size ++;
-    }
-
-    private void ensureCapacity() {
-        if (array.length == size) {
-            T[] newArray = (T[]) new Object[array.length * 2];
-            for (int i = 0; i < array.length; i ++) {
-                newArray[i] = array[i];
-            }
-            array = newArray;
-        }
+        size++;
     }
 
     @Override
     public T dequeue() {
-        if(isEmpty()) {
-            throw new IllegalStateException("Queue is empty!");
-        }
+        checkNotEmpty();
         T result = array[0];
-        for (int i = 0; i < size - 1; i++) {
-            array[i] = array[i + 1];
-        }
+        System.arraycopy(array, 1, array, 0, size - 1);
         size--;
+        array[size] = null;
         return result;
     }
 
     @Override
     public T peek() {
-        if(isEmpty()) {
-            throw new IllegalStateException("Queue is empty!");
-        }
+        checkNotEmpty();
         return array[0];
     }
 
     @Override
-    public int size() { return size; }
+    public int size() {
+        return size;
+    }
 
     @Override
-    public boolean isEmpty() { return size == 0; }
+    public boolean isEmpty() {
+        return size == 0;
+    }
 
     @Override
     public boolean contains(T value) {
-        if (value == null) return false; // подправить
-        for (int i = 0; i < size; i++) {
-            T valueInQueue = array[i];
-            if (value.equals(valueInQueue)) return true; // подправить
+        Iterator<T> iterator = iterator();
+        while (iterator.hasNext()) {
+            if (Objects.equals(value, iterator.next())) {
+                return true;
+            }
         }
         return false;
     }
@@ -68,17 +71,53 @@ public class ArrayQueue<T> implements Queue<T> {
         for (int i = 0; i < size; i++) {
             array[i] = null;
         }
-        size = 0; }
+        size = 0;
+    }
 
     @Override
     public String toString() {
-        StringBuilder string = new StringBuilder();
-        string.append("[");
-        for (int i = 0; i < size; i++) {
-            string.append(array[i]);
-            if (i < size - 1) string.append(", ");
+        StringJoiner stringJoiner = new StringJoiner(", ", "[", "]");
+        for (T value : this) {
+            stringJoiner.add(String.valueOf(value));
         }
-        string.append("]");
-        return string.toString();
+        return stringJoiner.toString();
+    }
+
+    @Override
+    public Iterator<T> iterator() {
+        return new ArrayQueueIterator();
+    }
+
+    private class ArrayQueueIterator implements Iterator<T> {
+        private int index = 0;
+
+        @Override
+        public boolean hasNext() {
+            return index < size;
+        }
+
+        @Override
+        public T next() {
+            if (!hasNext()) {
+                throw new NoSuchElementException("No more elements in the ArrayQueue");
+            }
+            T current = array[index];
+            index++;
+            return current;
+        }
+    }
+
+    private void ensureCapacity() {
+        if (array.length == size) {
+            T[] newArray = (T[]) new Object[(int) (array.length * 1.5) + 1];
+            System.arraycopy(array, 0, newArray, 0, array.length);
+            array = newArray;
+        }
+    }
+
+    private void checkNotEmpty() {
+        if (isEmpty()) {
+            throw new IllegalStateException("Queue is empty!");
+        }
     }
 }
