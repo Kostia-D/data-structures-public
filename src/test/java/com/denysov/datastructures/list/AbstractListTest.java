@@ -12,36 +12,61 @@ public abstract class AbstractListTest {
     private List<String> list;
 
     @BeforeEach
-    public void before() {list = getList();
+    public void before() {
+        list = getList();
+        list.add("A");
+        list.add("B");
+        list.add("C");
     }
 
     protected abstract List<String> getList();
 
-    // from ArrayListTest
     @Test
-    public void testAddToListTwoValues() {
-        list.add("A");
-        list.add("B");
-
-        assertEquals(2, list.size());
-        assertEquals("A", list.get(0));
-        assertEquals("B", list.get(1));
-
+    public void testAddWorkCorrectlyAndChangeSize() {
+        assertEquals(3, list.size());
+        list.add("D");
+        assertEquals(4, list.size());
+        list.add(null);
+        assertEquals(5, list.size());
     }
 
     @Test
-    public void testAddAndGetWorkCorrectlyAndChangeSize() {
-        list.add("A");
-        list.add("B");
-
-        assertEquals(2, list.size());
+    public void testGetWorkCorrectlyAndDoesNotChangeSize() {
+        assertEquals(3, list.size());
         assertEquals("A", list.get(0));
+        assertEquals(3, list.size());
         assertEquals("B", list.get(1));
-
-        list.add("C");
-
         assertEquals(3, list.size());
         assertEquals("C", list.get(2));
+        assertEquals(3, list.size());
+    }
+
+    @Test
+    public void testAddByIndexWorkCorrectlyAndChangeSize() {
+        assertEquals(3, list.size());
+        list.add("D", 0);
+        assertEquals(4, list.size());
+        list.add(null, 2);
+        assertEquals(5, list.size());
+        assertNull(list.get(2));
+        assertEquals(5, list.size());
+        list.add("E", 5);
+        assertEquals(6, list.size());
+        assertEquals("D", list.get(0));
+        assertEquals("A", list.get(1));
+        assertNull(list.get(2));
+        assertEquals("C", list.get(4));
+        assertEquals("E", list.get(5));
+        assertEquals(6, list.size());
+    }
+
+    @Test
+    public void testAddOutOfBoundsThrowsException() {
+        assertEquals(3, list.size());
+        assertThrows(IndexOutOfBoundsException.class, () -> list.add("D", -1));
+        assertThrows(IndexOutOfBoundsException.class, () -> list.add("E", 4));
+        assertThrows(IndexOutOfBoundsException.class, () -> list.add(null, 7));
+        assertThrows(IndexOutOfBoundsException.class, () -> list.add("F", 15));
     }
 
     @Test

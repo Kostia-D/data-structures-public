@@ -11,7 +11,6 @@ public class LinkedList<T> implements List<T> {
     private Node<T> tail;
     private int size;
 
-
     @Override
     public void add(T value) {
         add(value, size);
