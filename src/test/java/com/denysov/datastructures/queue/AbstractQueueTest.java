@@ -22,7 +22,7 @@ public abstract class AbstractQueueTest {
     protected abstract Queue<String> getQueue();
 
     @Test
-    public void testEnqueueAndDequeueWorkCorrectlyAndChangeSize() {
+    public void testEnqueueAndDequeueWorksCorrectlyAndChangesSize() {
         assertEquals(3, queue.size());
         queue.enqueue("D");
         assertEquals(4, queue.size());
@@ -35,7 +35,7 @@ public abstract class AbstractQueueTest {
     }
 
     @Test
-    public void testPeekWorkCorrectly() {
+    public void testPeekWorksCorrectly() {
         assertEquals(3, queue.size());
         assertEquals("A", queue.peek());
         assertEquals(3, queue.size());
@@ -45,7 +45,7 @@ public abstract class AbstractQueueTest {
     }
 
     @Test
-    public void testIsEmptyWorkCorrectly() {
+    public void testIsEmptyWorksCorrectly() {
         assertEquals(3, queue.size());
         assertFalse(queue.isEmpty());
         assertEquals("A", queue.dequeue());
@@ -56,7 +56,7 @@ public abstract class AbstractQueueTest {
     }
 
     @Test
-    public void testContainsWorkCorrectly() {
+    public void testContainsWorksCorrectly() {
         assertTrue(queue.contains("A"));
         assertFalse(queue.contains("D"));
         queue.enqueue(null);
@@ -64,7 +64,7 @@ public abstract class AbstractQueueTest {
     }
 
     @Test
-    public void testClearWorkCorrectly() {
+    public void testClearWorksCorrectly() {
         assertEquals(3, queue.size());
         queue.clear();
         assertEquals(0, queue.size());
@@ -76,25 +76,25 @@ public abstract class AbstractQueueTest {
     }
 
     @Test
-    public void testThrowIllegalStateExceptionWhenDequeueOnEmptyQueue() {
+    public void testThrowsIllegalStateExceptionWhenDequeueOnEmptyQueue() {
         queue.clear();
         assertThrows(IllegalStateException.class, () -> queue.dequeue());
     }
 
     @Test
-    public void testThrowIllegalStateExceptionWhenPeekOnEmptyQueue() {
+    public void testThrowsIllegalStateExceptionWhenPeekOnEmptyQueue() {
         queue.clear();
         assertThrows(IllegalStateException.class, () -> queue.peek());
     }
 
     @Test
-    public void testToStringWorkCorrectly() {
+    public void testToStringWorksCorrectly() {
         queue.enqueue(null);
         assertEquals("[A, B, C, null]", queue.toString());
     }
 
     @Test
-    public void testIteratorWorkCorrectly() {
+    public void testIteratorWorksCorrectly() {
         Iterator<String> iterator = queue.iterator();
 
         assertTrue(iterator.hasNext());

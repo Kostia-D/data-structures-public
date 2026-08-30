@@ -97,6 +97,10 @@ public abstract class AbstractListTest {
         assertEquals(3, list.size());
         assertNull(list.remove(2));
         assertEquals(2, list.size());
+        assertEquals("D", list.remove(1));
+        assertEquals(1, list.size());
+        assertEquals("C", list.remove(0));
+        assertEquals(0, list.size());
     }
 
     @Test

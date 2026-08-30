@@ -15,9 +15,10 @@ public class ArrayStack<T> implements Stack<T> {
         this(DEFAULT_INITIAL_CAPACITY);
     }
 
+    @SuppressWarnings("unchecked")
     public ArrayStack(int initialCapacity) {
         if (initialCapacity < 0) {
-            throw new IllegalArgumentException("Capacity cannot be less than 0");
+            throw new IllegalArgumentException("Initial capacity cannot be negative: " + initialCapacity);
         }
         this.array = (T[]) new Object[initialCapacity];
     }
@@ -46,9 +47,8 @@ public class ArrayStack<T> implements Stack<T> {
 
     @Override
     public boolean contains(T value) {
-        Iterator<T> iterator = iterator();
-        while (iterator.hasNext()) {
-            if (Objects.equals(value, iterator.next())) {
+        for (T current : this) {
+            if (Objects.equals(value, current)) {
                 return true;
             }
         }
@@ -100,12 +100,13 @@ public class ArrayStack<T> implements Stack<T> {
             if (!hasNext()) {
                 throw new NoSuchElementException("No more elements in the ArrayStack");
             }
-            T current = array[index];
+            T value = array[index];
             index--;
-            return current;
+            return value;
         }
     }
 
+    @SuppressWarnings("unchecked")
     private void ensureCapacity() {
         if (array.length == size) {
             T[] newArray = (T[]) new Object[(int) (array.length * 1.5) + 1];

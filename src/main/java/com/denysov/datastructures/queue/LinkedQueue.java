@@ -116,7 +116,7 @@ public class LinkedQueue<T> implements Queue<T> {
         T value;
         Node<T> next;
 
-        public Node(T value) {
+        Node(T value) {
             this.value = value;
         }
     }

@@ -18,9 +18,7 @@ public class LinkedList<T> implements List<T> {
 
     @Override
     public void add(T value, int index) {
-        if (index < 0 || index > size) {
-            throw new IndexOutOfBoundsException("The index (" + index + ") is out of bounds of the size (" + size + ")");
-        }
+        checkPositionIndex(index);
         Node<T> newNode = new Node<>(value);
         if (size == 0) {
             head = tail = newNode;
@@ -33,17 +31,7 @@ public class LinkedList<T> implements List<T> {
             newNode.prev = tail;
             tail = newNode;
         } else {
-            Node<T> current = head;
-            if (index < size / 2) {
-                for (int i = 0; i < index; i++) {
-                    current = current.next;
-                }
-            } else {
-                current = tail;
-                for (int i = size - 1; i > index; i--) {
-                    current = current.prev;
-                }
-            }
+            Node<T> current = findNode(index);
             current.prev.next = newNode;
             newNode.prev = current.prev;
             current.prev = newNode;
@@ -54,38 +42,22 @@ public class LinkedList<T> implements List<T> {
 
     @Override
     public T remove(int index) {
-        if (index < 0 || index > size - 1) {
-            throw new IndexOutOfBoundsException("The index (" + index + ") is out of bounds of the size (" + size + ")");
-        }
+        checkElementIndex(index);
         Node<T> removed;
         if (size == 1) {
-            removed = head;
+            T removedValue = head.value;
             clear();
-            return removed.value;
+            return removedValue;
         } else if (index == 0) {
             removed = head;
             head.next.prev = null;
             head = head.next;
-            size--;
-            return removed.value;
         } else if (index == size - 1) {
             removed = tail;
             tail.prev.next = null;
             tail = tail.prev;
-            size--;
-            return removed.value;
         } else {
-            Node<T> current = head;
-            if (index < size / 2) {
-                for (int i = 0; i < index; i++) {
-                    current = current.next;
-                }
-            } else {
-                current = tail;
-                for (int i = size - 1; i > index; i--) {
-                    current = current.prev;
-                }
-            }
+            Node<T> current = findNode(index);
             removed = current;
             current.prev.next = current.next;
             current.next.prev = current.prev;
@@ -96,55 +68,15 @@ public class LinkedList<T> implements List<T> {
 
     @Override
     public T get(int index) {
-        if (index < 0 || index > size - 1) {
-            throw new IndexOutOfBoundsException("The index (" + index + ") is out of bounds of the size (" + size + ")");
-        }
-
-//        интересное решение через рекурсию
-
-//        return index > size / 2 ? getFromTail(size - 1 - index, tail) : getFromHead(index, head);
-//    }
-//    private Object getFromTail(int index, Node node) {
-//        if (node == null) return null;
-//        if (index == 0) return node.value;
-//        return getFromTail(index - 1, node.prev);
-//    }
-//    private Object getFromHead(int index, Node node) {
-//        if (node == null) return null;
-//        if (index == 0) return node.value;
-//        return getFromHead(index - 1, node.next);
-//    }
-
-        Node<T> current = head;
-        if (index < size / 2) {
-            for (int i = 0; i < index; i++) {
-                current = current.next;
-            }
-        } else {
-            current = tail;
-            for (int i = size - 1; i > index; i--) {
-                current = current.prev;
-            }
-        }
+        checkElementIndex(index);
+        Node<T> current = findNode(index);
         return current.value;
     }
 
     @Override
     public T set(T value, int index) {
-        if (index < 0 || index > size - 1) {
-            throw new IndexOutOfBoundsException("The index (" + index + ") is out of bounds of the size (" + size + ")");
-        }
-        Node<T> current = head;
-        if (index < size / 2) {
-            for (int i = 0; i < index; i++) {
-                current = current.next;
-            }
-        } else {
-            current = tail;
-            for (int i = size - 1; i > index; i--) {
-                current = current.prev;
-            }
-        }
+        checkElementIndex(index);
+        Node<T> current = findNode(index);
         T oldValue = current.value;
         current.value = value;
         return oldValue;
@@ -152,7 +84,14 @@ public class LinkedList<T> implements List<T> {
 
     @Override
     public void clear() {
-        head = tail = null;
+        for (Node<T> current = head; current != null; ) {
+            Node<T> next = current.next;
+            current.value = null;
+            current.next = null;
+            current.prev = null;
+            current = next;
+        }
+            head = tail = null;
         size = 0;
     }
 
@@ -201,21 +140,15 @@ public class LinkedList<T> implements List<T> {
         for (T value : this) {
             stringJoiner.add(String.valueOf(value));
         }
-//        Node<T> current = head;
-//        for (int i = 0; i < size; i++) {
-//            stringJoiner.add(String.valueOf(current.value));
-//            current = current.next;
-//        }
-
         return stringJoiner.toString();
     }
 
     @Override
     public Iterator<T> iterator() {
-        return new MyIterator();
+        return new LinkedListIterator();
     }
 
-    private class MyIterator implements Iterator<T> {
+    private class LinkedListIterator implements Iterator<T> {
         Node<T> current = head;
 
         @Override
@@ -232,5 +165,42 @@ public class LinkedList<T> implements List<T> {
             current = current.next;
             return value;
         }
+    }
+
+    private static class Node<T> {
+        Node<T> next;
+        Node<T> prev;
+        T value;
+
+        Node(T value) {
+            this.value = value;
+        }
+    }
+
+    private void checkPositionIndex(int index) {
+        if (index < 0 || index > size) {
+            throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
+        }
+    }
+
+    private void checkElementIndex(int index) {
+        if (index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
+        }
+    }
+
+    private Node<T> findNode(int index) {
+        Node<T> current = head;
+        if (index < size / 2) {
+            for (int i = 0; i < index; i++) {
+                current = current.next;
+            }
+        } else {
+            current = tail;
+            for (int i = size - 1; i > index; i--) {
+                current = current.prev;
+            }
+        }
+        return current;
     }
 }

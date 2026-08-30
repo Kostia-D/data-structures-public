@@ -15,30 +15,23 @@ public class ArrayList<T> implements List<T> {
         this(DEFAULT_INITIAL_CAPACITY);
     }
 
-    @SuppressWarnings("unchecked") // с этой аннотацией нужно быть очень аккуратно,
-    // в исключительных случаях можно ставить над строками,
-    // стараться не ставить над методами, тем более над классами
-    // по-хорошему нужно еще добавлять коммент о ее назначении
+    @SuppressWarnings("unchecked")
     public ArrayList(int initialCapacity) {
+        if (initialCapacity < 0) {
+            throw new IllegalArgumentException("Initial capacity cannot be negative: " + initialCapacity);
+        }
         this.array = (T[]) new Object[initialCapacity];
     }
 
     @Override
     public void add(T value) {
-//        ensureCapacity();
-//        array[size] = value;
-//        size++;
-        add(value, size); // вставлення в кінець - це один із варіантів вставлення за індексом
+        add(value, size);
     }
 
     @Override
     public void add(T value, int index) {
-        if (index < 0 || index > size)
-            throw new IndexOutOfBoundsException("The index (" + index + ") is out of bounds of the size (" + size + ")");
-        grow();
-//        for (int i = size; i > index; i--) {
-//            array[i] = array[i - 1];
-//        }
+        checkPositionIndex(index);
+        ensureCapacity();
         System.arraycopy(array, index, array, index + 1, size - index);
         array[index] = value;
         size++;
@@ -46,29 +39,23 @@ public class ArrayList<T> implements List<T> {
 
     @Override
     public T remove(int index) {
-        if (index < 0 || index >= size)
-            throw new IndexOutOfBoundsException("The index (" + index + ") is out of bounds of the size (" + size + ")");
-        T removeValue = array[index];
-//        for (int i = index; i < size - 1; i++) {
-//            array[i] = array[i + 1];
-//        }
+        checkElementIndex(index);
+        T removedValue = array[index];
         System.arraycopy(array, index + 1, array, index, size - index - 1);
-        array[size - 1] = null;
         size--;
-        return removeValue;
+        array[size] = null;
+        return removedValue;
     }
 
     @Override
     public T get(int index) {
-        if (index < 0 || index >= size)
-            throw new IndexOutOfBoundsException("The index (" + index + ") is out of bounds of the size (" + size + ")");
+        checkElementIndex(index);
         return array[index];
     }
 
     @Override
     public T set(T value, int index) {
-        if (index < 0 || index >= size)
-            throw new IndexOutOfBoundsException("The index (" + index + ") is out of bounds of the size (" + size + ")");
+        checkElementIndex(index);
         T oldValue = array[index];
         array[index] = value;
         return oldValue;
@@ -100,7 +87,9 @@ public class ArrayList<T> implements List<T> {
     @Override
     public int indexOf(T value) {
         for (int i = 0; i < size; i++) {
-            if (Objects.equals(value, array[i])) return i;
+            if (Objects.equals(value, array[i])) {
+                return i;
+            }
         }
         return -1;
     }
@@ -108,7 +97,9 @@ public class ArrayList<T> implements List<T> {
     @Override
     public int lastIndexOf(T value) {
         for (int i = size - 1; i >= 0; i--) {
-            if (Objects.equals(value, array[i])) return i;
+            if (Objects.equals(value, array[i])) {
+                return i;
+            }
         }
         return -1;
     }
@@ -116,51 +107,28 @@ public class ArrayList<T> implements List<T> {
     @Override
     public String toString() {
         StringJoiner stringJoiner = new StringJoiner(", ", "[", "]");
-
-        Iterator<T> iterator = iterator();
-        while (iterator.hasNext()) {
-            stringJoiner.add(String.valueOf(iterator.next()));
+        for (T value : this) {
+            stringJoiner.add(String.valueOf(value));
         }
-
-//        for (int i = 0; i < size; i++) {
-//            stringJoiner.add(String.valueOf(array[i]));
-//        }
         return stringJoiner.toString();
     }
 
-
-//        StringBuilder string = new StringBuilder();
-//        string.append("[");
-//        for (int i = 0; i < size; i++) {
-//            string.append(array[i]);
-//            if (i < size - 1) string.append(", ");
-//        }
-//        string.append("]");
-//        return string.toString();
-//    }
-
-    private void grow() {
+    @SuppressWarnings("unchecked")
+    private void ensureCapacity() {
         if (size == array.length) {
             int newArrayLength = (int) (array.length * 1.5) + 1;
-            @SuppressWarnings("unchecked") // с этой аннотацией нужно быть очень аккуратно,
-            // в исключительных случаях можно ставить над строками,
-            // стараться не ставить над методами, тем более над классами
-            // по-хорошему нужно еще добавлять коммент о ее назначении
             T[] newArray = (T[]) new Object[newArrayLength];
             System.arraycopy(array, 0, newArray, 0, array.length);
-//            for (int i = 0; i < array.length; i++) {
-//                newArray[i] = array[i];
-//            }
             array = newArray;
         }
     }
 
     @Override
     public Iterator<T> iterator() {
-        return new MyIterator();
+        return new ArrayListIterator();
     }
 
-    private class MyIterator implements Iterator<T> {
+    private class ArrayListIterator implements Iterator<T> {
         private int index;
 
         @Override
@@ -173,8 +141,21 @@ public class ArrayList<T> implements List<T> {
             if (!hasNext()) {
                 throw new NoSuchElementException("No more elements in the ArrayList");
             }
+            T value = array[index];
             index++;
-            return array[index - 1];
+            return value;
+        }
+    }
+
+    private void checkPositionIndex(int index) {
+        if (index < 0 || index > size) {
+            throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
+        }
+    }
+
+    private void checkElementIndex(int index) {
+        if (index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
         }
     }
 }

@@ -24,7 +24,7 @@ public class ArrayStackTest {
     }
 
     @Test
-    public void testPushAndPopWorkCorrectlyAndChangeSize() {
+    public void testPushAndPopWorksCorrectlyAndChangesSize() {
         assertEquals(2, arrayStack.size());
         arrayStack.push(null);
         assertEquals(3, arrayStack.size());
@@ -54,7 +54,7 @@ public class ArrayStackTest {
     }
 
     @Test
-    public void testPeekWorkCorrectly() {
+    public void testPeekWorksCorrectly() {
         assertEquals(2, arrayStack.size());
         assertEquals("B", arrayStack.peek());
         assertEquals(2, arrayStack.size());
@@ -65,7 +65,7 @@ public class ArrayStackTest {
     }
 
     @Test
-    public void testEmptyWorkCorrectly() {
+    public void testEmptyWorksCorrectly() {
         arrayStack.pop();
         assertFalse(arrayStack.isEmpty());
         arrayStack.pop();
@@ -73,7 +73,7 @@ public class ArrayStackTest {
     }
 
     @Test
-    public void testIsEmptyReturnTrueOnStackAfterClear() {
+    public void testIsEmptyReturnsTrueOnStackAfterClear() {
         assertEquals(2, arrayStack.size());
         arrayStack.clear();
         assertEquals(0, arrayStack.size());
@@ -85,7 +85,7 @@ public class ArrayStackTest {
     }
 
     @Test
-    public void testContainsWorkCorrectly() {
+    public void testContainsWorksCorrectly() {
         assertTrue(arrayStack.contains("A"));
         assertFalse(arrayStack.contains("C"));
         arrayStack.push(null);
@@ -95,25 +95,25 @@ public class ArrayStackTest {
     }
 
     @Test
-    public void testThrowIllegalStateExceptionWhenPopOnEmptyStack() {
+    public void testThrowsIllegalStateExceptionWhenPopOnEmptyStack() {
         arrayStack.clear();
         assertThrows(IllegalStateException.class, () -> arrayStack.pop());
     }
 
     @Test
-    public void testThrowIllegalStateExceptionWhenPeekOnEmptyStack() {
+    public void testThrowsIllegalStateExceptionWhenPeekOnEmptyStack() {
         arrayStack.clear();
         assertThrows(IllegalStateException.class, () -> arrayStack.peek());
     }
 
     @Test
-    public void testToStringWorkCorrectly() {
+    public void testToStringWorksCorrectly() {
         arrayStack.push(null);
         assertEquals("[null, B, A]", arrayStack.toString());
     }
 
     @Test
-    public void testIteratorWorkCorrectly() {
+    public void testIteratorWorksCorrectly() {
         arrayStack.push("C");
         Iterator<String> iterator = arrayStack.iterator();
 

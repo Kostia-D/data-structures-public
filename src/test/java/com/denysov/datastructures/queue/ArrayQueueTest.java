@@ -1,6 +1,5 @@
 package com.denysov.datastructures.queue;
 
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -23,15 +22,15 @@ public class ArrayQueueTest extends AbstractQueueTest {
         assertEquals(0, arrayQueue.size());
         arrayQueue.enqueue("A");
         assertEquals(1, arrayQueue.size());
-        arrayQueue.enqueue("B");
+        arrayQueue.enqueue(null);
         assertEquals(2, arrayQueue.size());
-        arrayQueue.enqueue("C");
+        arrayQueue.enqueue("B");
         assertEquals(3, arrayQueue.size());
         assertEquals("A", arrayQueue.dequeue());
         assertEquals(2, arrayQueue.size());
-        assertEquals("B", arrayQueue.dequeue());
+        assertNull(arrayQueue.dequeue());
         assertEquals(1, arrayQueue.size());
-        assertEquals("C", arrayQueue.dequeue());
+        assertEquals("B", arrayQueue.dequeue());
         assertEquals(0, arrayQueue.size());
         assertTrue(arrayQueue.isEmpty());
     }
